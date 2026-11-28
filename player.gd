@@ -1,11 +1,24 @@
+class_name player
 extends BallBearer
 const SPRITE_HEIGHT = 294
 const SPEED = 1000
 
+class BounceEvent:
+	var time:int
+	var pos:Vector2
+	var pre_vel:Vector2
+	var ball:CharacterBody2D
+	
+	func _init(time:int,pos:Vector2,pre_vel:Vector2,ball:CharacterBody2D):
+		self.time=time
+		self.pos=pos
+		self.pre_vel=pre_vel
+		self.ball=ball
 
+var BasketBallArray:Array[CharacterBody2D]
+var BounceHistory:Array[BounceEvent]
 
 @onready var jatekos: AnimatedSprite2D = $Jatekos
-
 @export var jump_height_ratio: float = 2.0
 @export var time_to_apex: float = 0.75
 @export var fall_multiplier: float = 2.2
@@ -29,9 +42,10 @@ const basketball_texture: Texture2D = preload("res://assets/sprites/basketBall.p
 var startPos = 0
 var dimming=0
 var no_boss:bool = true
-
+var time_to_rewind = 5*60
 var start_time := -1
-
+var tick: int = 0
+var seconds: float = 0.0
 func _ready() -> void:
 	ball_var.ball_sprite=basketball_texture
 	#bossEvent()
@@ -42,6 +56,42 @@ func _ready() -> void:
 	#print(get_gravity())
 var direction : float
 func _physics_process(delta: float) -> void:
+	tick +=1 * ball_var.direction
+	if(Input.is_action_just_pressed("rewind") || Input.is_action_just_released("rewind")):
+		ball_var.direction*=-1
+	while not BounceHistory.is_empty():
+		if BounceHistory[0].time + time_to_rewind < tick:
+			BounceHistory.pop_front()
+		elif ball_var.direction == -1 && BounceHistory[-1].time == tick:
+			var ev = BounceHistory.pop_back()
+			var ball = ev.ball
+			if is_instance_valid(ball):
+				if not ball.is_inside_tree():
+					get_parent().add_child(ball)
+				ball.position = ev.pos - ev.pre_vel * delta
+				ball.velocity = ev.pre_vel
+				ball.health += 1
+				#ball.just_snapped = true
+		else:
+			break
+
+	
+	while(not BasketBallArray.is_empty()):
+		if not is_instance_valid(BasketBallArray[0]):
+			BasketBallArray.pop_front()
+		elif not is_instance_valid(BasketBallArray[-1]):
+			BasketBallArray.pop_back()
+		elif BasketBallArray[0].creation + time_to_rewind < tick:
+			if not BasketBallArray[0].is_inside_tree():
+				BasketBallArray[0].queue_free()
+			BasketBallArray.pop_front()
+		elif BasketBallArray[-1].creation > tick:
+			BasketBallArray[-1].queue_free()
+			BasketBallArray.pop_back()
+			thrown-=1
+		else:
+			break
+	
 	direction = Input.get_axis("move_left", "move_right")
 	if thrown<max_thrown:
 		var dir:float
@@ -64,6 +114,7 @@ func _physics_process(delta: float) -> void:
 			var force = calcForce()
 			var ball = basket_balls.instantiate()
 			ball.setup(ball_var)
+			BasketBallArray.append(ball)
 			get_tree().current_scene.add_child(ball)
 			thrown += 1
 			ball._throw(force.force, force.angle,Vector2(dir*36, -50))
@@ -136,6 +187,7 @@ func show_trow(angle, force, pos: Vector2):
 		particle_instances.append(particles)
 
 func _process(delta: float) -> void:
+	
 	if(health<1):
 		get_tree().reload_current_scene()
 	if(position.y<-6500 && no_boss):

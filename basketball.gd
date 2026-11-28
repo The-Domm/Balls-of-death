@@ -7,31 +7,48 @@ var ball_var :BallValues
 func _ready() -> void:
 	assert(ball_var.ball_owner != null, "Error: 'target' must be assigned before add_child()!")
 	health=ball_var.max_healt
+	if(ball_var.ball_owner is player):
+		creation = ball_var.ball_owner.tick
+	else:
+		creation=Clock.msec
 	pass
 var prevpos : Vector2=Vector2.ZERO
-
+var creation:int = -1
 @onready var basketball_sprite: Sprite2D = $basketball_sprite
 
 
 func _physics_process(delta: float) -> void:
-	prevpos=position
-	# Add the gravity.
-	if not is_on_floor():
+	
+	if(ball_var.direction==1):
+		
 		velocity += get_gravity() * delta
-	var collision = move_and_collide(velocity*delta)
-	if collision:
-		var obj = collision.get_collider()
-		if "health" in obj:
-			obj.health-=1
-			if(ball_var.ball_owner != null):
-				ball_var.ball_owner.thrown -= 1
-		velocity=(velocity*ball_var.bounciness).bounce(collision.get_normal())
-		health-=1
-	rotation+=PI/1000*velocity.length()
-	if (health < 0 || position.y > 300):
+		var collision = move_and_collide(velocity*delta)
+		if collision:
+			var obj = collision.get_collider()
+			if(ball_var.ball_owner is player):
+				var new_bounce := player.BounceEvent.new(ball_var.ball_owner.tick,position,velocity,self)
+				ball_var.ball_owner.BounceHistory.append(new_bounce)
+			if "health" in obj:
+				obj.health-=1
+				if(ball_var.ball_owner != null):
+					ball_var.ball_owner.thrown -= 1
+			velocity=(velocity*ball_var.bounciness).bounce(collision.get_normal())
+			health-=1*ball_var.direction
+	else:
+		position-=velocity*delta	
+		velocity += get_gravity() * delta * -1
+	rotation+=velocity.x / 76 * $basketball_sprite.scale.x * ball_var.direction *delta
+	if (health < 0 || position.y > 400):
 		if(ball_var.ball_owner != null):
 			ball_var.ball_owner.thrown -= 1
-		free()
+		if(is_instance_valid(ball_var.ball_owner) && ball_var.ball_owner is player):
+			
+			if is_inside_tree():
+				get_parent().remove_child(self)
+			if(ball_var.ball_owner.tick>creation+ball_var.ball_owner.time_to_rewind+60):
+				queue_free()
+		else:
+			queue_free()
 	
 	
 	

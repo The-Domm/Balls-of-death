@@ -1,7 +1,6 @@
 extends BallBearer
 const SPRITE_HEIGHT = 294
 const SPEED = 1000
-const JUMP_VELOCITY = -1680.0
 
 
 
@@ -78,9 +77,9 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and (is_on_floor() or Time.get_ticks_msec() - start_time <= 200):
-		velocity.y = JUMP_VELOCITY
+		velocity.y = jump_velocity
 	if Input.is_action_just_released("jump" ) and velocity.y < 0:
-		velocity.y*=0.3
+		velocity.y*=jump_cut_multiplier
 		
 	
 	if direction == -1:

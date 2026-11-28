@@ -186,6 +186,7 @@ fill_from = Vector2(0.50858366, 0.47424892)
 z_index = 1
 collision_layer = 32896
 script = ExtResource("1_onrkg")
+jump_cut_multiplier = 0.0
 
 [node name="Jatekos" type="AnimatedSprite2D" parent="." unique_id=663583570]
 position = Vector2(-27.000006, -96)

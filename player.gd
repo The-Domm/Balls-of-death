@@ -57,8 +57,10 @@ func _ready() -> void:
 var direction : float
 func _physics_process(delta: float) -> void:
 	tick +=1 * ball_var.direction
-	if(Input.is_action_just_pressed("rewind") || Input.is_action_just_released("rewind")):
-		ball_var.direction*=-1
+	if(Input.is_action_pressed("rewind")):
+		ball_var.direction=-1
+	else:
+		ball_var.direction =1
 	while not BounceHistory.is_empty():
 		if BounceHistory[0].time + time_to_rewind < tick:
 			BounceHistory.pop_front()
@@ -71,7 +73,6 @@ func _physics_process(delta: float) -> void:
 				ball.position = ev.pos - ev.pre_vel * delta
 				ball.velocity = ev.pre_vel
 				ball.health += 1
-				#ball.just_snapped = true
 		else:
 			break
 

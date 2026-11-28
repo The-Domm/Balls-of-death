@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 		var collision = move_and_collide(velocity*delta)
 		if collision:
 			var obj = collision.get_collider()
-			if(ball_var.ball_owner is player):
+			if(is_instance_valid(ball_var.ball_owner) && (ball_var.ball_owner is player)):
 				var new_bounce := player.BounceEvent.new(ball_var.ball_owner.tick,position,velocity,self)
 				ball_var.ball_owner.BounceHistory.append(new_bounce)
 			if "health" in obj:

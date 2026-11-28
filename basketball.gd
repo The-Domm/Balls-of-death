@@ -44,6 +44,10 @@ func _physics_process(delta: float) -> void:
 		if(is_instance_valid(ball_var.ball_owner) && ball_var.ball_owner is player):
 			
 			if is_inside_tree():
+				if(position.y>400):
+					position.y=399
+					var new_bounce := player.BounceEvent.new(ball_var.ball_owner.tick,position,velocity,self)
+					ball_var.ball_owner.BounceHistory.append(new_bounce)
 				get_parent().remove_child(self)
 			if(ball_var.ball_owner.tick>creation+ball_var.ball_owner.time_to_rewind+60):
 				queue_free()

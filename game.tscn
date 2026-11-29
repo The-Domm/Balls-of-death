@@ -49,6 +49,8 @@ script = ExtResource("1_7jktm")
 
 [node name="player" parent="." unique_id=1607358254 instance=ExtResource("2_feb5d")]
 position = Vector2(4, -7000)
+jump_height_ratio = 3.0
+time_to_apex = 0.6
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1896411683]
 position = Vector2(-35, -361)

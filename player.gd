@@ -1,7 +1,7 @@
 class_name player
 extends BallBearer
 const SPRITE_HEIGHT = 294
-const SPEED = 1000
+const SPEED = 1500
 
 class BounceEvent:
 	var time:int
@@ -21,7 +21,6 @@ var BounceHistory:Array[BounceEvent]
 @onready var jatekos: AnimatedSprite2D = $Jatekos
 @export var jump_height_ratio: float = 2.0
 @export var time_to_apex: float = 0.75
-@export var fall_multiplier: float = 2.2
 @export var jump_cut_multiplier: float = 0.5
 
 
@@ -42,7 +41,7 @@ const basketball_texture: Texture2D = preload("res://assets/sprites/basketBall.p
 var startPos = 0
 var dimming=0
 var no_boss:bool = true
-var time_to_rewind = 5*60
+var time_to_rewind = 1*60
 var start_time := -1
 var tick: int = 0
 var seconds: float = 0.0
@@ -85,7 +84,6 @@ func _physics_process(delta: float) -> void:
 
 		else:
 			break
-	print("thrown", thrown)
 	
 	direction = Input.get_axis("move_left", "move_right")
 	if thrown<max_thrown:

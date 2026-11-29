@@ -182,6 +182,9 @@ height = 512
 fill = 1
 fill_from = Vector2(0.50858366, 0.47424892)
 
+[sub_resource type="LabelSettings" id="LabelSettings_1jxqw"]
+font_size = 58
+
 [node name="player" type="CharacterBody2D" unique_id=2138914608]
 z_index = 1
 collision_layer = 32896
@@ -218,3 +221,16 @@ scale = Vector2(7.765625, 7.359375)
 texture = SubResource("GradientTexture2D_i012i")
 
 [node name="upgrade" parent="." unique_id=428226381 instance=ExtResource("7_1jxqw")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=431752922]
+zoom = Vector2(0.3, 0.3)
+
+[node name="Label" type="Label" parent="." unique_id=977658988]
+offset_left = -1921.0
+offset_top = -1080.0
+offset_right = -1576.0
+offset_bottom = -997.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "AAAAAAAAA"
+label_settings = SubResource("LabelSettings_1jxqw")

@@ -31,7 +31,7 @@ var BounceHistory:Array[BounceEvent]
 @onready var gravity_f: float = (2.0 * jump_height) / (time_to_apex * time_to_apex)
 @onready var jump_velocity: float = -(2.0 * jump_height) / time_to_apex
 
-
+var past:int =0
 var pressed = false
 const basket_balls:PackedScene = preload("res://basketball.tscn")
 const basketball_texture: Texture2D = preload("res://assets/sprites/basketBall.png")
@@ -56,11 +56,14 @@ func _ready() -> void:
 	#print(get_gravity())
 var direction : float
 func _physics_process(delta: float) -> void:
+	
 	tick +=1 * ball_var.direction
-	if(Input.is_action_pressed("rewind")):
+	if(Input.is_action_pressed("rewind") && past<300):
 		ball_var.direction=-1
+		past+=1
 	else:
 		ball_var.direction =1
+		past=max(past-1,0)
 	while not BounceHistory.is_empty():
 		if BounceHistory[0].time + time_to_rewind < tick:
 			BounceHistory.pop_front()
@@ -70,13 +73,14 @@ func _physics_process(delta: float) -> void:
 			if is_instance_valid(ball):
 				if not ball.is_inside_tree():
 					get_parent().add_child(ball)
+					thrown+=1
 				ball.position = ev.pos - ev.pre_vel * delta
 				ball.velocity = ev.pre_vel
 				ball.health += 1
+
 		else:
 			break
-
-	
+	print("thrown", thrown)
 	while(not BasketBallArray.is_empty()):
 		if not is_instance_valid(BasketBallArray[0]):
 			BasketBallArray.pop_front()
@@ -188,7 +192,7 @@ func show_trow(angle, force, pos: Vector2):
 		particle_instances.append(particles)
 
 func _process(delta: float) -> void:
-	
+	$Label.text="%d" %[past]
 	if(health<1):
 		get_tree().reload_current_scene()
 	if(position.y<-6500 && no_boss):
@@ -214,6 +218,7 @@ func _process(delta: float) -> void:
 			jatekos.play("run")
 			
 func bossEvent()->void:
+	
 	no_boss=false
 	feny.visible=true
 	get_parent().get_node("CanvasModulate").visible=true

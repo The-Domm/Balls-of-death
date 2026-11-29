@@ -18,7 +18,6 @@ var creation:int = -1
 
 
 func _physics_process(delta: float) -> void:
-	
 	if(ball_var.direction==1):
 		
 		velocity += get_gravity() * delta
@@ -30,8 +29,6 @@ func _physics_process(delta: float) -> void:
 				ball_var.ball_owner.BounceHistory.append(new_bounce)
 			if "health" in obj:
 				obj.health-=1
-				if(ball_var.ball_owner != null):
-					ball_var.ball_owner.thrown -= 1
 			velocity=(velocity*ball_var.bounciness).bounce(collision.get_normal())
 			health-=1*ball_var.direction
 	else:

@@ -1,19 +1,17 @@
 class_name BasketBall
 extends CharacterBody2D
 
-
+var creation:int = -1
 var health:int
 var ball_var :BallValues 
 func _ready() -> void:
 	assert(ball_var.ball_owner != null, "Error: 'target' must be assigned before add_child()!")
 	health=ball_var.max_healt
-	if(ball_var.ball_owner is player):
-		creation = ball_var.ball_owner.tick
-	else:
-		creation=Clock.msec
+
 	pass
 var prevpos : Vector2=Vector2.ZERO
-var creation:int = -1
+var death:int = -1
+
 @onready var basketball_sprite: Sprite2D = $basketball_sprite
 
 
@@ -42,12 +40,11 @@ func _physics_process(delta: float) -> void:
 			
 			if is_inside_tree():
 				if(position.y>400):
-					position.y=399
+					position.y=400
 					var new_bounce := player.BounceEvent.new(ball_var.ball_owner.tick,position,velocity,self)
+					death=ball_var.ball_owner.tick
 					ball_var.ball_owner.BounceHistory.append(new_bounce)
 				get_parent().remove_child(self)
-			if(ball_var.ball_owner.tick>creation+ball_var.ball_owner.time_to_rewind+60):
-				queue_free()
 		else:
 			queue_free()
 	
@@ -58,6 +55,10 @@ func _throw(strenght: float, angle:float,offset:Vector2=Vector2.ZERO)->void:
 	velocity=(Vector2(ball_var.max_force,0)*strenght).rotated(angle)
 	collision_mask = ~ball_var.ball_owner.collision_layer
 	collision_layer = ball_var.ball_owner.collision_layer
+	if(ball_var.ball_owner is player):
+		creation = ball_var.ball_owner.tick
+		var new_bounce := player.BounceEvent.new(ball_var.ball_owner.tick,position,velocity,self)
+		ball_var.ball_owner.BounceHistory.append(new_bounce)
 		
 func setup(ball_var:BallValues):
 	self.ball_var=ball_var

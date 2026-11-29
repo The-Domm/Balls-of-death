@@ -15,7 +15,7 @@ class BounceEvent:
 		self.pre_vel=pre_vel
 		self.ball=ball
 
-var BasketBallArray:Array[CharacterBody2D]
+#var BasketBallArray:Array[CharacterBody2D]
 var BounceHistory:Array[BounceEvent]
 
 @onready var jatekos: AnimatedSprite2D = $Jatekos
@@ -65,6 +65,8 @@ func _physics_process(delta: float) -> void:
 		ball_var.direction =1
 		past=max(past-1,0)
 	while not BounceHistory.is_empty():
+		if BounceHistory[0].ball.death + time_to_rewind < tick:
+			BounceHistory[0].ball.queue_free
 		if BounceHistory[0].time + time_to_rewind < tick:
 			BounceHistory.pop_front()
 		elif ball_var.direction == -1 && BounceHistory[-1].time == tick:
@@ -77,25 +79,13 @@ func _physics_process(delta: float) -> void:
 				ball.position = ev.pos - ev.pre_vel * delta
 				ball.velocity = ev.pre_vel
 				ball.health += 1
+				if ball.creation == tick:
+					ball.queue_free()
+					thrown-=1
 
 		else:
 			break
 	print("thrown", thrown)
-	while(not BasketBallArray.is_empty()):
-		if not is_instance_valid(BasketBallArray[0]):
-			BasketBallArray.pop_front()
-		elif not is_instance_valid(BasketBallArray[-1]):
-			BasketBallArray.pop_back()
-		elif BasketBallArray[0].creation + time_to_rewind < tick:
-			if not BasketBallArray[0].is_inside_tree():
-				BasketBallArray[0].queue_free()
-			BasketBallArray.pop_front()
-		elif BasketBallArray[-1].creation > tick:
-			BasketBallArray[-1].queue_free()
-			BasketBallArray.pop_back()
-			thrown-=1
-		else:
-			break
 	
 	direction = Input.get_axis("move_left", "move_right")
 	if thrown<max_thrown:
@@ -119,7 +109,6 @@ func _physics_process(delta: float) -> void:
 			var force = calcForce()
 			var ball = basket_balls.instantiate()
 			ball.setup(ball_var)
-			BasketBallArray.append(ball)
 			get_tree().current_scene.add_child(ball)
 			thrown += 1
 			ball._throw(force.force, force.angle,Vector2(dir*36, -50))

@@ -9,7 +9,6 @@ class BounceEvent:
 	var pre_vel:Vector2
 	var ball:CharacterBody2D
 	
-	@warning_ignore("shadowed_variable")
 	func _init(time:int,pos:Vector2,pre_vel:Vector2,ball:CharacterBody2D):
 		self.time=time
 		self.pos=pos
@@ -191,10 +190,20 @@ func _process(delta: float) -> void:
 	if(health<1):
 		get_tree().reload_current_scene()
 	if(position.y<-6500 && no_boss):
-		bossEvent()
-		velocity=Vector2(0,100)
-		position=Vector2(-1119.0,-24447.0)
+		no_boss=false
+		dimming=0.01
+		feny.visible=true
+		
 	jatekos.offset=Vector2i(0,0)
+	feny.energy-=dimming
+	if(feny.energy<-0.2):
+		position=Vector2(-1119.0,-24447.0)
+		bossEvent()
+		dimming=-0.02
+	if(feny.energy>1):
+		dimming=0
+		feny.visible=false
+		get_parent().get_node("CanvasModulate").visible=false
 	if not is_on_floor():
 		jatekos.play("jump")
 		if thrown>=max_thrown:
@@ -214,8 +223,8 @@ func _process(delta: float) -> void:
 			
 func bossEvent()->void:
 	
-	no_boss=false
-	feny.visible=true
+	
+	
 	get_parent().get_node("CanvasModulate").visible=true
-	dimming=0.01
+	
 	pass

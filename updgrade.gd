@@ -4,7 +4,8 @@ extends CanvasLayer
 var upgrades := {
 	&"more_balls": UpgradeData.new("More Balls",3,1,func(initial_cost:int, level:int): return initial_cost*level),
 	&"faster_balls": UpgradeData.new("Faster Balls",3,1,func(initial_cost:int, level:int): return initial_cost*level,func(level:int): return 3000*pow(1.2,level)),
-	&"bouncier_balls": UpgradeData.new("Bouncier Balls",3,1,func(initial_cost:int, level:int): return initial_cost*level)
+	&"bouncier_balls": UpgradeData.new("Bouncier Balls",3,1,func(initial_cost:int, level:int): return initial_cost*level),
+	&"more_rewind": UpgradeData.new("More Rewind",3,1,func(initial_cost:int, level:int): return initial_cost*level,func(level:int): return 60*pow(2,level))
 }
 const UPGRADE_BUTTON=preload("res://upgrade_button.tscn")
 var points:int =99

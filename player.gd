@@ -9,6 +9,7 @@ class BounceEvent:
 	var pre_vel:Vector2
 	var ball:CharacterBody2D
 	
+	@warning_ignore("shadowed_variable")
 	func _init(time:int,pos:Vector2,pre_vel:Vector2,ball:CharacterBody2D):
 		self.time=time
 		self.pos=pos
@@ -55,33 +56,40 @@ func _ready() -> void:
 	#print(get_gravity())
 var direction : float
 func _physics_process(delta: float) -> void:
-	
-	tick +=1 * ball_var.direction
-	if(Input.is_action_pressed("rewind") && past<300):
+	time_to_rewind=$upgrade.upgrades["more_rewind"].get_effect()
+	if(Input.is_action_pressed("rewind") && past<time_to_rewind):
 		ball_var.direction=-1
 		past+=1
 	else:
 		ball_var.direction =1
 		past=max(past-1,0)
+	tick +=1 * ball_var.direction
+
 	while not BounceHistory.is_empty():
-		if BounceHistory[0].ball.death + time_to_rewind < tick:
-			BounceHistory[0].ball.queue_free
-		if BounceHistory[0].time + time_to_rewind < tick:
+		var first = BounceHistory[0]
+		if(is_instance_valid(first.ball)):
+			if first.ball.death + time_to_rewind < tick:
+				first.ball.queue_free()
+		if first.time + time_to_rewind < tick:
 			BounceHistory.pop_front()
-		elif ball_var.direction == -1 && BounceHistory[-1].time == tick:
+		else:
+			break
+	while not BounceHistory.is_empty():
+		print(BounceHistory.size())
+		if ball_var.direction == -1 && BounceHistory[-1].time > tick:
 			var ev = BounceHistory.pop_back()
 			var ball = ev.ball
 			if is_instance_valid(ball):
 				if not ball.is_inside_tree():
 					get_parent().add_child(ball)
 					thrown+=1
-				ball.position = ev.pos - ev.pre_vel * delta
-				ball.velocity = ev.pre_vel
+					ball.death=INT32_MAX
+				ball.velocity = ev.pre_vel + ball.get_gravity() * delta
+				ball.position = ev.pos + ball.velocity * delta
 				ball.health += 1
-				if ball.creation == tick:
+				if ball.creation >= tick:
 					ball.queue_free()
 					thrown-=1
-
 		else:
 			break
 	

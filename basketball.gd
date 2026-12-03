@@ -10,12 +10,14 @@ func _ready() -> void:
 
 	pass
 var prevpos : Vector2=Vector2.ZERO
-var death:int = -1
+var prevvel: Vector2=Vector2.ZERO
+var death:int = INT64_MAX>>1
 
 @onready var basketball_sprite: Sprite2D = $basketball_sprite
 
 
 func _physics_process(delta: float) -> void:
+	
 	if(ball_var.direction==1):
 		
 		velocity += get_gravity() * delta
@@ -23,7 +25,7 @@ func _physics_process(delta: float) -> void:
 		if collision:
 			var obj = collision.get_collider()
 			if(is_instance_valid(ball_var.ball_owner) && (ball_var.ball_owner is player)):
-				var new_bounce := player.BounceEvent.new(ball_var.ball_owner.tick,position,velocity,self)
+				var new_bounce := player.BounceEvent.new(ball_var.ball_owner.tick,prevpos,prevvel,self)
 				ball_var.ball_owner.BounceHistory.append(new_bounce)
 			if "health" in obj:
 				obj.health-=1
@@ -33,6 +35,7 @@ func _physics_process(delta: float) -> void:
 		position-=velocity*delta	
 		velocity += get_gravity() * delta * -1
 	rotation+=velocity.x / 76 * $basketball_sprite.scale.x * ball_var.direction *delta
+
 	if (health < 0 || position.y > 400):
 		if(ball_var.ball_owner != null):
 			ball_var.ball_owner.thrown -= 1
@@ -41,13 +44,15 @@ func _physics_process(delta: float) -> void:
 			if is_inside_tree():
 				if(position.y>400):
 					position.y=400
-					var new_bounce := player.BounceEvent.new(ball_var.ball_owner.tick,position,velocity,self)
+					var new_bounce := player.BounceEvent.new(ball_var.ball_owner.tick,prevpos,prevvel,self)
 					death=ball_var.ball_owner.tick
 					ball_var.ball_owner.BounceHistory.append(new_bounce)
 				get_parent().remove_child(self)
 		else:
 			queue_free()
-	
+	if(is_instance_valid(self)):
+		prevpos=position
+		prevvel=velocity
 	
 	
 func _throw(strenght: float, angle:float,offset:Vector2=Vector2.ZERO)->void:
@@ -57,7 +62,7 @@ func _throw(strenght: float, angle:float,offset:Vector2=Vector2.ZERO)->void:
 	collision_layer = ball_var.ball_owner.collision_layer
 	if(ball_var.ball_owner is player):
 		creation = ball_var.ball_owner.tick
-		var new_bounce := player.BounceEvent.new(ball_var.ball_owner.tick,position,velocity,self)
+		var new_bounce := player.BounceEvent.new(creation,position,velocity,self)
 		ball_var.ball_owner.BounceHistory.append(new_bounce)
 		
 func setup(ball_var:BallValues):

@@ -28,7 +28,9 @@ func _physics_process(delta: float) -> void:
 				var new_bounce := player.BounceEvent.new(ball_var.ball_owner.tick,prevpos,prevvel,self)
 				ball_var.ball_owner.BounceHistory.append(new_bounce)
 			if "health" in obj:
-				obj.health-=1
+				if(not obj is Enemy or not obj.grayscale):
+						obj.health-=1
+
 			velocity=(velocity*ball_var.bounciness).bounce(collision.get_normal())
 			health-=1*ball_var.direction
 	else:

@@ -31,7 +31,7 @@ var BounceHistory:Array[BounceEvent]
 @onready var gravity_f: float = (2.0 * jump_height) / (time_to_apex * time_to_apex)
 @onready var jump_velocity: float = -(2.0 * jump_height) / time_to_apex
 
-var past:int =0
+var time_can_be_rewound:int =0
 var pressed = false
 const basket_balls:PackedScene = preload("res://basketball.tscn")
 const basketball_texture: Texture2D = preload("res://assets/sprites/basketBall.png")
@@ -57,12 +57,12 @@ func _ready() -> void:
 var direction : float
 func _physics_process(delta: float) -> void:
 	time_to_rewind=$upgrade.upgrades["more_rewind"].get_effect()
-	if(Input.is_action_pressed("rewind") && past<time_to_rewind):
+	if(Input.is_action_pressed("rewind") && time_can_be_rewound>0):
 		ball_var.direction=-1
-		past+=1
+		time_can_be_rewound-=1
 	else:
 		ball_var.direction =1
-		past=max(past-1,0)
+		time_can_be_rewound=min(time_can_be_rewound+1,time_to_rewind)
 	tick +=1 * ball_var.direction
 
 	while not BounceHistory.is_empty():
@@ -187,7 +187,7 @@ func show_trow(angle, force, pos: Vector2):
 		particle_instances.append(particles)
 
 func _process(delta: float) -> void:
-	$Label.text="%d" %[past]
+	$Label.text="Time to rewind: %.2f" %[time_can_be_rewound*.016667] 
 	if(health<1):
 		get_tree().reload_current_scene()
 	if(position.y<-6500 && no_boss):

@@ -183,7 +183,7 @@ fill = 1
 fill_from = Vector2(0.50858366, 0.47424892)
 
 [sub_resource type="LabelSettings" id="LabelSettings_1jxqw"]
-font_size = 58
+font_size = 80
 
 [node name="player" type="CharacterBody2D" unique_id=2138914608]
 z_index = 1
@@ -228,8 +228,8 @@ zoom = Vector2(0.3, 0.3)
 [node name="Label" type="Label" parent="." unique_id=977658988]
 offset_left = -1921.0
 offset_top = -1080.0
-offset_right = -1576.0
-offset_bottom = -997.0
+offset_right = -1449.0
+offset_bottom = -820.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "AAAAAAAAA"

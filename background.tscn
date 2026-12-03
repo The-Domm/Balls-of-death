@@ -2,7 +2,49 @@
 
 [ext_resource type="Texture2D" uid="uid://b6bscqg1dclnq" path="res://assets/sprites/cliffs.png" id="1_i7s6n"]
 [ext_resource type="Texture2D" uid="uid://chebje8qqxxtp" path="res://assets/sprites/clouds.png" id="2_xehqc"]
-[ext_resource type="Texture2D" uid="uid://dd2uxv11xtdem" path="res://assets/sprites/Sky.png" id="3_xehqc"]
+[ext_resource type="Texture2D" uid="uid://gska5164m0xk" path="res://assets/sprites/moonless_sky.png" id="3_xehqc"]
+[ext_resource type="Texture2D" uid="uid://ccd2lheidr0r5" path="res://assets/sprites/moon.png" id="4_splo0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_splo0"]
+atlas = ExtResource("4_splo0")
+region = Rect2(5432, 0, 2716, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpugw"]
+atlas = ExtResource("4_splo0")
+region = Rect2(2716, 0, 2716, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjjrj"]
+atlas = ExtResource("4_splo0")
+region = Rect2(0, 0, 2716, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eq6nc"]
+atlas = ExtResource("4_splo0")
+region = Rect2(5432, 0, 2716, 1080)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xehqc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_splo0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpugw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjjrj")
+}],
+"loop": 2,
+"name": &"boss",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eq6nc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Background" type="Node2D" unique_id=113815056]
 z_index = -100
@@ -28,17 +70,11 @@ texture = ExtResource("2_xehqc")
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=2054001239]
 scroll_scale = Vector2(0, 0)
 
-[node name="ColorRect" type="ColorRect" parent="Parallax2D" unique_id=979596151]
-visible = false
-z_index = -104
-offset_left = -4304.0
-offset_top = -2519.0
-offset_right = 5468.0
-offset_bottom = 2944.0
-color = Color(0.015686275, 0.101960786, 0.2509804, 1)
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=23721864]
-z_index = -200
-position = Vector2(1065, 328)
-scale = Vector2(2.2715275, 2.2715278)
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=718008281]
+z_index = -103
+scale = Vector2(3, 3)
 texture = ExtResource("3_xehqc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Parallax2D" unique_id=1919014655]
+position = Vector2(-392, -196)
+sprite_frames = SubResource("SpriteFrames_xehqc")

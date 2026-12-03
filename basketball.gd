@@ -32,7 +32,12 @@ func _physics_process(delta: float) -> void:
 			velocity=(velocity*ball_var.bounciness).bounce(collision.get_normal())
 			health-=1*ball_var.direction
 	else:
-		position-=velocity*delta	
+		position-=velocity*delta
+		var collision = move_and_collide(velocity*delta,true)
+		if collision:
+			var obj = collision.get_collider()
+			if "health" in obj:
+				obj.health-=1
 		velocity += get_gravity() * delta * -1
 	rotation+=velocity.x / 76 * $basketball_sprite.scale.x * ball_var.direction *delta
 

@@ -1,7 +1,7 @@
 extends BallBearer
 class_name Enemy
 
-const SPEED = 100
+const SPEED = 200
 @export var health = 1
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var bounds := Rect2(position-Vector2(500,500),Vector2(1000,1000))

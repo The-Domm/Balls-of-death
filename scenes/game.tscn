@@ -6,10 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://btd3n0e4ra322" path="res://scenes/boss.tscn" id="6_eow3j"]
 [ext_resource type="PackedScene" uid="uid://dp61w0jrr681p" path="res://scenes/enemy.tscn" id="6_ryrav"]
 [ext_resource type="PackedScene" uid="uid://b6sgw5t8d31ph" path="res://scenes/background.tscn" id="7_eow3j"]
-<<<<<<< Updated upstream
 [ext_resource type="Texture2D" uid="uid://7uuqxhsfwmc7" path="res://assets/sprites/stone_tiles.png" id="7_u5sy4"]
-=======
->>>>>>> Stashed changes
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_feb5d"]
 polygon = PackedVector2Array(0, 0, 66, 0, 0, 0, 0, 0)
@@ -48,6 +45,7 @@ physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_7jktm")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gee14"]
+texture = ExtResource("7_u5sy4")
 texture_region_size = Vector2i(128, 128)
 4:0/0 = 0
 5:0/0 = 0
@@ -871,11 +869,7 @@ color = Color(0, 0, 0, 1)
 position = Vector2(1755, -24714.002)
 scale = Vector2(1.5, 1.5)
 
-<<<<<<< Updated upstream
 [node name="TileMap2" type="TileMap" parent="." unique_id=1896411683]
-=======
-[node name="TileMap2" type="TileMap" parent="." unique_id=1509900967]
->>>>>>> Stashed changes
 position = Vector2(-35, -361)
 tile_set = SubResource("TileSet_xkjhv")
 format = 2

@@ -1,22 +1,9 @@
 class_name player
-extends BallBearer
+extends BounceBack
 const SPRITE_HEIGHT = 294
 const SPEED = 1500
 
-class BounceEvent:
-	var time:int
-	var pos:Vector2
-	var pre_vel:Vector2
-	var ball:CharacterBody2D
-	
-	func _init(time:int,pos:Vector2,pre_vel:Vector2,ball:CharacterBody2D):
-		self.time=time
-		self.pos=pos
-		self.pre_vel=pre_vel
-		self.ball=ball
 
-#var BasketBallArray:Array[CharacterBody2D]
-var BounceHistory:Array[BounceEvent]
 
 @onready var jatekos: AnimatedSprite2D = $Jatekos
 @export var jump_height_ratio: float = 2.0
@@ -41,9 +28,9 @@ const basketball_texture: Texture2D = preload("res://assets/sprites/basketBall.p
 var startPos = 0
 var dimming=0
 var no_boss:bool = true
-var time_to_rewind = 1*60
+
 var start_time := -1
-var tick: int = 0
+
 var seconds: float = 0.0
 func _ready() -> void:
 	ball_var.ball_sprite=basketball_texture
@@ -52,7 +39,6 @@ func _ready() -> void:
 	ProjectSettings.set_setting("physics/2d/default_gravity", gravity_f)
 	var space := get_world_2d().space
 	PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY, gravity_f)
-	#print(get_gravity())
 var direction : float
 func _physics_process(delta: float) -> void:
 	time_to_rewind=$upgrade.upgrades["more_rewind"].get_effect()
@@ -63,34 +49,7 @@ func _physics_process(delta: float) -> void:
 		ball_var.direction =1
 		time_can_be_rewound=min(time_can_be_rewound+1,time_to_rewind)
 	tick +=1 * ball_var.direction
-
-	while not BounceHistory.is_empty():
-		var first = BounceHistory[0]
-		if(is_instance_valid(first.ball)):
-			if first.ball.death + time_to_rewind < tick:
-				first.ball.queue_free()
-		if first.time + time_to_rewind < tick:
-			BounceHistory.pop_front()
-		else:
-			break
-	while not BounceHistory.is_empty():
-		print(BounceHistory.size())
-		if ball_var.direction == -1 && BounceHistory[-1].time > tick:
-			var ev = BounceHistory.pop_back()
-			var ball = ev.ball
-			if is_instance_valid(ball):
-				if not ball.is_inside_tree():
-					get_parent().add_child(ball)
-					thrown+=1
-					ball.death=INT32_MAX
-				ball.velocity = ev.pre_vel + ball.get_gravity() * delta
-				ball.position = ev.pos + ball.velocity * delta
-				ball.health += 1
-				if ball.creation >= tick:
-					ball.queue_free()
-					thrown-=1
-		else:
-			break
+	perform_bounce_back(delta)
 	
 	direction = Input.get_axis("move_left", "move_right")
 	if thrown<max_thrown:
@@ -112,16 +71,20 @@ func _physics_process(delta: float) -> void:
 			pressed = false
 			delete_particles()
 			var force = calcForce()
-			var ball = basket_balls.instantiate()
+			var ball: BasketBall
+			if not UsableBall.is_empty() and UsableBall[0].death + time_to_rewind < tick:
+				ball = UsableBall.pop_front()
+			else:
+				ball = basket_balls.instantiate()
 			ball.setup(ball_var)
 			get_tree().current_scene.add_child(ball)
 			thrown += 1
 			ball._throw(force.force, force.angle,Vector2(dir*36, -50))
 	# Add the gravity.
+	
 	if not is_on_floor():
 		if (start_time == -1): start_time = Time.get_ticks_msec()
 		velocity += get_gravity() * delta
-		#print(get_gravity())
 	else:
 		start_time = -1
 

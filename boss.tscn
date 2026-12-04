@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://btd3n0e4ra322"]
+
+[ext_resource type="Script" uid="uid://baswmv6e7f5gg" path="res://boss.gd" id="1_6xxrv"]
+[ext_resource type="Texture2D" uid="uid://ckye5trmup20t" path="res://assets/sprites/boss.png" id="2_skx2t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnbgr"]
+atlas = ExtResource("2_skx2t")
+region = Rect2(0, 0, 762, 581)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1i15"]
+atlas = ExtResource("2_skx2t")
+region = Rect2(762, 0, 762, 581)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i012i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lnbgr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1i15")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_whl5x"]
+radius = 124.0
+height = 500.0
+
+[node name="BOSS" type="CharacterBody2D" unique_id=280848552]
+collision_layer = 2
+collision_mask = 32769
+script = ExtResource("1_6xxrv")
+health = null
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1959930227]
+position = Vector2(218, -4)
+sprite_frames = SubResource("SpriteFrames_i012i")
+frame_progress = 0.77078277
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=140627915]
+position = Vector2(1, -10)
+shape = SubResource("CapsuleShape2D_whl5x")

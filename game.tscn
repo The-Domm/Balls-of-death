@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cu7fc78jkfyec" path="res://game.gd" id="1_7jktm"]
 [ext_resource type="PackedScene" uid="uid://br27rrvphdtwi" path="res://player.tscn" id="2_feb5d"]
 [ext_resource type="Texture2D" uid="uid://dbxcgd4o8u7ww" path="res://assets/sprites/log_tiles.png" id="4_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://btd3n0e4ra322" path="res://boss.tscn" id="6_eow3j"]
 [ext_resource type="PackedScene" uid="uid://dp61w0jrr681p" path="res://enemy.tscn" id="6_ryrav"]
 [ext_resource type="PackedScene" uid="uid://b6sgw5t8d31ph" path="res://background.tscn" id="7_eow3j"]
 
@@ -80,10 +81,6 @@ position = Vector2(7872, -5936)
 [node name="enemy7" parent="." unique_id=157681732 instance=ExtResource("6_ryrav")]
 position = Vector2(10091, -813)
 
-[node name="enemy8" parent="." unique_id=1288131548 instance=ExtResource("6_ryrav")]
-position = Vector2(271, -24625)
-health = 3
-
 [node name="Background" parent="." unique_id=113815056 instance=ExtResource("7_eow3j")]
 position = Vector2(10, 17)
 
@@ -92,3 +89,7 @@ position = Vector2(10, 17)
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1363095873]
 visible = false
 color = Color(0, 0, 0, 1)
+
+[node name="BOSS" parent="." unique_id=280848552 instance=ExtResource("6_eow3j")]
+position = Vector2(1217.0001, -25968.002)
+scale = Vector2(1.5, 1.5)

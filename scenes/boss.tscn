@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btd3n0e4ra322"]
 
-[ext_resource type="Script" uid="uid://baswmv6e7f5gg" path="res://boss.gd" id="1_6xxrv"]
+[ext_resource type="Script" uid="uid://baswmv6e7f5gg" path="res://scripts/boss.gd" id="1_6xxrv"]
 [ext_resource type="Texture2D" uid="uid://ckye5trmup20t" path="res://assets/sprites/boss.png" id="2_skx2t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lnbgr"]

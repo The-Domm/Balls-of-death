@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dbxcgd4o8u7ww" path="res://assets/sprites/log_tiles.png" id="4_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://dp61w0jrr681p" path="res://scenes/enemy.tscn" id="6_ryrav"]
 [ext_resource type="PackedScene" uid="uid://b6sgw5t8d31ph" path="res://scenes/background.tscn" id="7_eow3j"]
-
+[ext_resource type="PackedScene" uid="uid://btd3n0e4ra322" path="res://scenes/boss.tscn" id="6_eow3j"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_feb5d"]
 polygon = PackedVector2Array(0, 0, 66, 0, 0, 0, 0, 0)

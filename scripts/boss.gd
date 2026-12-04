@@ -7,7 +7,7 @@ const SPEED = 400
 @onready var bounds := Rect2(position-Vector2(8000,1000),Vector2(16000,2000))
 @onready var half_size := Vector2(collision_shape_2d.shape.radius, collision_shape_2d.shape.height / 2.0)*collision_shape_2d.scale
 var fireballtexture: Texture2D = preload("res://assets/sprites/fireball.png")
-const my_balls:PackedScene = preload("res://basketball.tscn")
+const my_balls:PackedScene = preload("res://scenes/basketball.tscn")
 var direction = Vector2.RIGHT.rotated(randi_range(1,4)*randf_range(PI/3, 2*PI/3)).normalized()
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 var grayscale=false
@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	if(health<2):
 		ball_var.direction=-1
 	perform_bounce_back(delta)
-	
+	#em—dash
 	if health==0:
 		queue_free()
 	var bounced := false

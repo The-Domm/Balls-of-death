@@ -29,3 +29,9 @@ func perform_bounce_back(delta: float)-> void:
 			projectile.velocity = ev.pre_vel + projectile.get_gravity() * delta
 			projectile.position = ev.pos + projectile.velocity * delta
 			projectile.health += 1
+
+func _exit_tree() -> void:
+	for projectile in Usableprojectile:
+		if is_instance_valid(projectile):
+			projectile.queue_free()
+	Usableprojectile.clear()

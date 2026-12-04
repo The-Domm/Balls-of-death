@@ -33,12 +33,11 @@ height = 500.0
 collision_layer = 2
 collision_mask = 32769
 script = ExtResource("1_6xxrv")
-health = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1959930227]
 position = Vector2(218, -4)
 sprite_frames = SubResource("SpriteFrames_i012i")
-frame_progress = 0.77078277
+frame_progress = 0.5109
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=140627915]
 position = Vector2(1, -10)

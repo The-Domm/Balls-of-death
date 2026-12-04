@@ -91,5 +91,5 @@ visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="BOSS" parent="." unique_id=280848552 instance=ExtResource("6_eow3j")]
-position = Vector2(1217.0001, -25968.002)
+position = Vector2(1755, -24714.002)
 scale = Vector2(1.5, 1.5)

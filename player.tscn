@@ -216,7 +216,7 @@ shape = SubResource("RectangleShape2D_xkjhv")
 
 [node name="Feny" type="PointLight2D" parent="." unique_id=1579433909]
 visible = false
-position = Vector2(-23.000046, -106)
+position = Vector2(-26.000008, -104.00001)
 scale = Vector2(7.765625, 7.359375)
 texture = SubResource("GradientTexture2D_i012i")
 

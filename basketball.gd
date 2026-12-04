@@ -77,3 +77,5 @@ func setup(ball_var:BallValues):
 		$basketball_sprite.texture = ball_var.ball_sprite
 	collision_mask = ~ball_var.ball_owner.collision_layer
 	collision_layer = ball_var.ball_owner.collision_layer
+	
+	

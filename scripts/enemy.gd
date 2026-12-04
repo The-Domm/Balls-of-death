@@ -7,7 +7,7 @@ const SPEED = 100
 @onready var bounds := Rect2(position-Vector2(500,500),Vector2(1000,1000))
 @onready var half_size := Vector2(collision_shape_2d.shape.radius, collision_shape_2d.shape.height / 2.0)*collision_shape_2d.scale
 var fireballtexture: Texture2D = preload("res://assets/sprites/fireball.png")
-const my_balls:PackedScene = preload("res://basketball.tscn")
+const my_balls:PackedScene = preload("res://scenes/basketball.tscn")
 
 var boundary_center: Vector2
 

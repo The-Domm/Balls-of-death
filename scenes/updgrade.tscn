@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b0gophw0kjpyh"]
 
-[ext_resource type="Script" uid="uid://c7ilbli2tpnnh" path="res://updgrade.gd" id="1_k020y"]
+[ext_resource type="Script" uid="uid://c7ilbli2tpnnh" path="res://scripts/updgrade.gd" id="1_k020y"]
 
 [node name="upgrade" type="CanvasLayer" unique_id=428226381]
 process_mode = 3

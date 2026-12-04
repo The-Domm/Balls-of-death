@@ -33,7 +33,7 @@ var BounceHistory:Array[BounceEvent]
 
 var past:int =0
 var pressed = false
-const basket_balls:PackedScene = preload("res://basketball.tscn")
+const basket_balls:PackedScene = preload("res://scenes/basketball.tscn")
 const basketball_texture: Texture2D = preload("res://assets/sprites/basketBall.png")
 @export var health:int=1
 @onready var kez: AnimatedSprite2D = $Kez
@@ -165,7 +165,7 @@ func calcForce():
 		forcePercent = 1
 	return {"angle": angle, "force": forcePercent}
 
-const PARTICLE: PackedScene = preload("res://particle.tscn")
+const PARTICLE: PackedScene = preload("res://scenes/particle.tscn")
 var particle_instances: Array[Node] = []
 
 func delete_particles():

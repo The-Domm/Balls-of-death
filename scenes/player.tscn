@@ -188,7 +188,6 @@ font_size = 80
 [node name="player" type="CharacterBody2D" unique_id=2138914608]
 z_index = 1
 collision_layer = 32904
-collision_mask = 9
 script = ExtResource("1_fjrip")
 jump_height_ratio = 2.5
 jump_cut_multiplier = 0.0

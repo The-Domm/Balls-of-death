@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bjqhevbu2xvpr"]
+
+[ext_resource type="Texture2D" uid="uid://da6642ragmypi" path="res://assets/sprites/exclamationmark.png" id="1_5iyvr"]
+
+[node name="!!!" type="Node2D" unique_id=1580688051]
+scale = Vector2(4, 4)
+
+[node name="Node2D" type="Sprite2D" parent="." unique_id=1021916043]
+texture = ExtResource("1_5iyvr")

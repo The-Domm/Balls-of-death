@@ -2,16 +2,19 @@ extends BounceBack
 class_name Boss
 
 const SPEED = 400
-@export var health = 5
+@export var health = 50
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var bounds := Rect2(position-Vector2(8000,1000),Vector2(16000,2000))
 @onready var half_size := Vector2(collision_shape_2d.shape.radius, collision_shape_2d.shape.height / 2.0)*collision_shape_2d.scale
 var fireballtexture: Texture2D = preload("res://assets/sprites/fireball.png")
 const my_balls:PackedScene = preload("res://scenes/basketball.tscn")
-var direction = Vector2.RIGHT.rotated(randi_range(1,4)*randf_range(PI/3, 2*PI/3)).normalized()
+const spear:PackedScene = preload("res://scenes/spear.tscn")
+var player_var
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 var grayscale=false
 func _ready() -> void:
+	player_var=get_parent().get_node("player")
+	assert(player_var is player,"Error")
 	time_to_rewind=INT32_MAX
 	velocity=Vector2(SPEED,0).rotated(randf_range(0,2*PI))
 	max_thrown=2
@@ -22,7 +25,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	tick += 1 * ball_var.direction
-	if(health<2):
+	if(health<20):
 		ball_var.direction=-1
 	perform_bounce_back(delta)
 	#em—dash

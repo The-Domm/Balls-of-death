@@ -87,13 +87,15 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6m23v"]
-size = Vector2(12, 406)
+size = Vector2(12, 364)
 
 [node name="spear" type="CharacterBody2D" unique_id=880017345]
+z_index = -2
+collision_mask = 9
 script = ExtResource("1_f1ptq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=878538493]
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_i012i")
 animation = &"destroy"
 frame_progress = 0.838631
@@ -101,7 +103,15 @@ frame_progress = 0.838631
 [node name="Timer" type="Timer" parent="." unique_id=1023301875]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=523607709]
-position = Vector2(-3, 0)
+position = Vector2(-3, -21)
+scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_6m23v")
 
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1662259832]
+target_position = Vector2(0, 9999)
+
+[node name="Timer2" type="Timer" parent="." unique_id=1343368219]
+wait_time = 1.5
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

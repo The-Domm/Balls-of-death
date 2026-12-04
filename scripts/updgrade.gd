@@ -7,7 +7,7 @@ var upgrades := {
 	&"bouncier_balls": UpgradeData.new("Bouncier Balls",3,1,func(initial_cost:int, level:int): return initial_cost*level+1),
 	&"more_rewind": UpgradeData.new("More Rewind",3,1,func(initial_cost:int, level:int): return initial_cost*level+1,func(level:int): return 60*pow(1.4,level)),
 }
-const UPGRADE_BUTTON=preload("res://upgrade_button.tscn")
+const UPGRADE_BUTTON=preload("res://scenes/upgrade_button.tscn")
 var points:int =99
 var buttons := {}
 # Called when the node enters the scene tree for the first time.

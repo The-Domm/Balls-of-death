@@ -7,7 +7,7 @@ const SPEED = 200
 @onready var bounds := Rect2(position-Vector2(500,500),Vector2(1000,1000))
 @onready var half_size := Vector2(collision_shape_2d.shape.radius, collision_shape_2d.shape.height / 2.0)*collision_shape_2d.scale
 var fireballtexture: Texture2D = preload("res://assets/sprites/fireball.png")
-const my_balls:PackedScene = preload("res://basketball.tscn")
+const my_balls:PackedScene = preload("res://scenes/basketball.tscn")
 
 var boundary_center: Vector2
 
@@ -28,7 +28,7 @@ func _ready() -> void:
 		$CollisionShape2D.scale*=3
 
 func _physics_process(delta: float) -> void:
-	if health==0:
+	if health==0:	
 		if($AnimatedSprite2D.scale.length()>2):
 			$Sprite2D.visible=true
 			position-=Vector2(200,0)

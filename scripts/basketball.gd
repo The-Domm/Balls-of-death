@@ -24,6 +24,9 @@ func _physics_process(delta: float) -> void:
 		var collision = move_and_collide(velocity*delta)
 		if collision:
 			var obj = collision.get_collider()
+			if (obj.get("breakable") == "forwards"):
+				obj.explode()
+				return
 			if(is_instance_valid(ball_var.ball_owner) && (ball_var.ball_owner is BounceBack)):
 				var new_bounce := BounceEvent.new(BounceEvent.Type.BOUNCE,ball_var.ball_owner.tick,prevpos,prevvel,self)
 				ball_var.ball_owner.EventHistory.append(new_bounce)

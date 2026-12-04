@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://bs8ah3qvyf3ek"]
 
 [ext_resource type="AudioStream" uid="uid://g7ajnumhbg7b" path="res://assets/sounds/Cursed Night.mp3" id="1_3h6ak"]
+[ext_resource type="Script" uid="uid://1rmfw7tuh218" path="res://scripts/music.gd" id="1_qnihg"]
+[ext_resource type="AudioStream" uid="uid://dq52lipgvpm4x" path="res://assets/sounds/tutorial.mp3" id="3_ejojg"]
 
-[node name="Music" type="AudioStreamPlayer" unique_id=827357403]
+[node name="music" type="Node2D" unique_id=55892820]
+script = ExtResource("1_qnihg")
+
+[node name="game" type="AudioStreamPlayer" parent="." unique_id=1570532767]
 stream = ExtResource("1_3h6ak")
-autoplay = true
 bus = &"Music"
-parameters/looping = true
+
+[node name="tutorial" type="AudioStreamPlayer" parent="." unique_id=1716570105]
+stream = ExtResource("3_ejojg")
+bus = &"Music"

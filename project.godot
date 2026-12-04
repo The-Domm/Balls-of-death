@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="havenballs"
-run/main_scene="uid://opkq874nxwnv"
+run/main_scene="uid://0jg0fdbbh7w7"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.06622888, 0.41304997, 0.39737073, 1)
 config/icon="res://icon.svg"
@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://ewwjfk458vc5"
 
 Music="*uid://bs8ah3qvyf3ek"
 Clock="*uid://caaoatkx7begt"
+GameManager="*uid://q8c063rv0g8g"
 
 [display]
 

@@ -1,38 +1,38 @@
 [gd_scene format=3 uid="uid://bda64wa3hp134"]
 
+[ext_resource type="Texture2D" uid="uid://d22gpwq4hgkjy" path="res://assets/sprites/small_breakable_block.png" id="1_jrkk2"]
 [ext_resource type="Script" uid="uid://563t3qylkikw" path="res://scripts/forward_breakable_block.gd" id="1_oe30f"]
-[ext_resource type="Texture2D" uid="uid://b5siookvs83ea" path="res://assets/sprites/breakable_grey.png" id="2_oe30f"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bjtqw"]
-atlas = ExtResource("2_oe30f")
+[sub_resource type="AtlasTexture" id="AtlasTexture_oe30f"]
+atlas = ExtResource("1_jrkk2")
 region = Rect2(0, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ijmc"]
-atlas = ExtResource("2_oe30f")
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdclv"]
+atlas = ExtResource("1_jrkk2")
 region = Rect2(100, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2p3vu"]
-atlas = ExtResource("2_oe30f")
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2qar"]
+atlas = ExtResource("1_jrkk2")
 region = Rect2(200, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_g373l"]
-atlas = ExtResource("2_oe30f")
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggk83"]
+atlas = ExtResource("1_jrkk2")
 region = Rect2(300, 0, 100, 100)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mme40"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bjtqw")
+"texture": SubResource("AtlasTexture_oe30f")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8ijmc")
+"texture": SubResource("AtlasTexture_vdclv")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2p3vu")
+"texture": SubResource("AtlasTexture_c2qar")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_g373l")
+"texture": SubResource("AtlasTexture_ggk83")
 }],
 "loop": 1,
 "name": &"break",

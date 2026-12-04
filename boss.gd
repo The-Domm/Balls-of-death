@@ -12,7 +12,7 @@ var direction = Vector2.RIGHT.rotated(randi_range(1,4)*randf_range(PI/3, 2*PI/3)
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 var grayscale=false
 func _ready() -> void:
-	time_to_rewind=INT64_MAX
+	time_to_rewind=INT32_MAX
 	velocity=Vector2(SPEED,0).rotated(randf_range(0,2*PI))
 	max_thrown=2
 	ball_var.ball_sprite=fireballtexture
@@ -21,6 +21,7 @@ func _ready() -> void:
 		$CollisionShape2D.scale*=3
 
 func _physics_process(delta: float) -> void:
+	tick += 1 * ball_var.direction
 	if(health<2):
 		ball_var.direction=-1
 	perform_bounce_back(delta)
@@ -29,9 +30,12 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 	var bounced := false
 	var collision = move_and_collide(velocity*delta*ball_var.direction)
-	if(ball_var.direction==-1):
+	if(ball_var.direction==-1 && not grayscale):
 		grayscale=true
-	VisualEffects.set_grayscale($AnimatedSprite2D,grayscale)
+		VisualEffects.set_grayscale($AnimatedSprite2D,grayscale)
+	if(ball_var.direction==1 && grayscale):
+		grayscale=false
+		VisualEffects.set_grayscale($AnimatedSprite2D,grayscale)
 	if collision:
 		var obj = collision.get_collider()
 		if "health" in obj:
@@ -55,7 +59,7 @@ func _physics_process(delta: float) -> void:
 		var posDif = get_parent().get_node("player").position - position
 		if (posDif).length() < 4000:
 			var ball: BasketBall
-			if not Usableprojectile.is_empty() and Usableprojectile[0].death + time_to_rewind < tick:
+			if not Usableprojectile.is_empty():
 				ball = Usableprojectile.pop_front()
 			else:
 				ball = my_balls.instantiate()

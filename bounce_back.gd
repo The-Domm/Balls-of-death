@@ -13,22 +13,24 @@ func perform_bounce_back(delta: float)-> void:
 			var projectile= ev.projectile
 			if not is_instance_valid(projectile):
 				continue
-			if projectile.creation >= tick:
-				if projectile.is_inside_tree():
-					thrown -= 1
-					get_parent().remove_child(projectile)
-					projectile.death = -1
-					Usableprojectile.push_front(projectile)
-				continue
-			if not projectile.is_inside_tree():
-				get_parent().add_child(projectile)
-				thrown += 1
-				projectile.health = -2
-				projectile.death = INT32_MAX
-				assert(Usableprojectile.pop_back() == projectile, "OOOps!")
-			projectile.velocity = ev.pre_vel + projectile.get_gravity() * delta
-			projectile.position = ev.pos + projectile.velocity * delta
-			projectile.health += 1
+			match ev.type:
+				BounceEvent.Type.SPAWN:
+					if projectile.is_inside_tree():
+						thrown -= 1
+						get_parent().remove_child(projectile)
+						Usableprojectile.push_front(projectile)	
+				BounceEvent.Type.BOUNCE:
+					projectile.velocity = ev.pre_vel + projectile.get_gravity() * delta
+					projectile.position = ev.pos + projectile.velocity * delta
+					projectile.health += 1
+				BounceEvent.Type.DEATH:
+					get_parent().add_child(projectile)
+					thrown += 1
+					projectile.health = -1
+					projectile.velocity = ev.pre_vel + projectile.get_gravity() * delta
+					projectile.position = ev.pos + projectile.velocity * delta
+					assert(Usableprojectile.pop_back() == projectile, "OOOps!")
+
 
 func _exit_tree() -> void:
 	for projectile in Usableprojectile:

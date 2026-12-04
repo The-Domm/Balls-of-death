@@ -72,7 +72,7 @@ func _physics_process(delta: float) -> void:
 			delete_particles()
 			var force = calcForce()
 			var ball: BasketBall
-			if not Usableprojectile.is_empty() and Usableprojectile[0].death + time_to_rewind < tick:
+			if not Usableprojectile.is_empty():
 				ball = Usableprojectile.pop_front()
 			else:
 				ball = basket_balls.instantiate()
@@ -134,6 +134,7 @@ func delete_particles():
 	for particles in particle_instances:
 		if is_instance_valid(particles):
 			particles.queue_free()
+	particle_instances.clear()
 
 func show_trow(angle, force, pos: Vector2):
 	delete_particles()

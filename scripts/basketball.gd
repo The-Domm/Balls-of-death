@@ -19,7 +19,7 @@ var death:int = INT64_MAX>>1
 func _physics_process(delta: float) -> void:
 	
 	if(ball_var.direction==1):
-		
+		set_collision_mask_value(6, false)
 		velocity += get_gravity() * delta
 		var collision = move_and_collide(velocity*delta)
 		if collision:
@@ -36,11 +36,15 @@ func _physics_process(delta: float) -> void:
 			velocity=(velocity*ball_var.bounciness).bounce(collision.get_normal())
 			health-=1*ball_var.direction
 	else:
+		set_collision_mask_value(6, true)
 		position-=velocity*delta
 		var collision = move_and_collide(velocity*delta,true)
 		if collision:
 			var obj = collision.get_collider()
-			if "health" in obj:
+			if (obj.get("breakable") == "backwards"):
+				obj.explode()
+				return
+			if "health" in obj && ball_var.ball_owner != obj:
 				obj.health-=1
 		velocity += get_gravity() * delta * -1
 	rotation+=velocity.x / 76 * $basketball_sprite.scale.x * ball_var.direction *delta

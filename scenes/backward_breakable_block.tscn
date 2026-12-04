@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://uuf2el71ek31"]
+
+[ext_resource type="Script" uid="uid://563t3qylkikw" path="res://scripts/forward_breakable_block.gd" id="1_dbk4p"]
+[ext_resource type="Texture2D" uid="uid://b5siookvs83ea" path="res://assets/sprites/breakable_grey.png" id="2_dbk4p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjtqw"]
+atlas = ExtResource("2_dbk4p")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ijmc"]
+atlas = ExtResource("2_dbk4p")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2p3vu"]
+atlas = ExtResource("2_dbk4p")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g373l"]
+atlas = ExtResource("2_dbk4p")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mme40"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjtqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ijmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2p3vu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g373l")
+}],
+"loop": 1,
+"name": &"break",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mme40"]
+size = Vector2(128, 128)
+
+[node name="backward_breakable_block" type="AnimatableBody2D" unique_id=680600864]
+collision_layer = 8
+collision_mask = 9
+script = ExtResource("1_dbk4p")
+breakable = "backwards"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1869531987]
+scale = Vector2(1.28, 1.28)
+sprite_frames = SubResource("SpriteFrames_mme40")
+animation = &"break"
+
+[node name="Timer" type="Timer" parent="." unique_id=1277676789]
+wait_time = 0.167
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1947044167]
+shape = SubResource("RectangleShape2D_mme40")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -2,6 +2,7 @@ extends BounceBack
 class_name Boss
 
 const SPEED = 400
+var spear_val:spear_class = spear_class.new()
 @export var health = 50
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var bounds := Rect2(position-Vector2(8000,1000),Vector2(16000,2000))
@@ -9,7 +10,7 @@ const SPEED = 400
 var fireballtexture: Texture2D = preload("res://assets/sprites/fireball.png")
 const my_balls:PackedScene = preload("res://scenes/basketball.tscn")
 const spear:PackedScene = preload("res://scenes/spear.tscn")
-var player_var
+var player_var:player
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 var grayscale=false
 func _ready() -> void:
@@ -56,6 +57,19 @@ func _physics_process(delta: float) -> void:
 	elif position.y > (bounds.end - half_size).y:
 		position.y = (bounds.end - half_size).y
 		velocity = velocity.bounce(Vector2.UP)
+
+	if false:
+		var space_state = get_world_2d().direct_space_state
+		var query = PhysicsRayQueryParameters2D.create(player_var.global_position, player_var.global_position+Vector2(0,-9999))
+		query.exclude = [self]
+		query.collide_with_areas = true 
+		var result = space_state.intersect_ray(query)
+		if result:
+			var spr = spear.instantiate()
+			spr.position=result
+			spr.setup(spear_val)
+			get_parent().add_child(spr)
+			spr.fall(result)
 
 
 	if thrown<max_thrown && ball_var.direction == 1:

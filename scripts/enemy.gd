@@ -25,7 +25,7 @@ func _ready() -> void:
 		$CollisionShape2D.scale*=3
 
 func _physics_process(delta: float) -> void:
-	if health==0:
+	if health==0:	
 		if($AnimatedSprite2D.scale.length()>2):
 			$Sprite2D.visible=true
 			position-=Vector2(200,0)

@@ -221,6 +221,7 @@ scale = Vector2(7.765625, 7.359375)
 texture = SubResource("GradientTexture2D_i012i")
 
 [node name="upgrade" parent="." unique_id=428226381 instance=ExtResource("7_jej6c")]
+visible = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=431752922]
 zoom = Vector2(0.3, 0.3)

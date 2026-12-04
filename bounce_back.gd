@@ -1,7 +1,7 @@
 extends BallBearer
 class_name BounceBack
 var EventHistory:Array[BounceEvent]
-var UsableBall:Array[BasketBall]
+var Usableprojectile:Array[BasketBall]
 var tick: int = 0
 var time_to_rewind = 1*60
 func perform_bounce_back(delta: float)-> void:
@@ -10,22 +10,22 @@ func perform_bounce_back(delta: float)-> void:
 			EventHistory.pop_front()
 	while not EventHistory.is_empty() && ball_var.direction == -1 && EventHistory[-1].time >= tick:
 			var ev = EventHistory.pop_back()
-			var ball = ev.ball
-			if not is_instance_valid(ball):
+			var projectile= ev.projectile
+			if not is_instance_valid(projectile):
 				continue
-			if ball.creation >= tick:
-				if ball.is_inside_tree():
+			if projectile.creation >= tick:
+				if projectile.is_inside_tree():
 					thrown -= 1
-					get_parent().remove_child(ball)
-					ball.death = -1
-					UsableBall.push_front(ball)
+					get_parent().remove_child(projectile)
+					projectile.death = -1
+					Usableprojectile.push_front(projectile)
 				continue
-			if not ball.is_inside_tree():
-				get_parent().add_child(ball)
+			if not projectile.is_inside_tree():
+				get_parent().add_child(projectile)
 				thrown += 1
-				ball.health = -2
-				ball.death = INT32_MAX
-				assert(UsableBall.pop_back() == ball, "OOOps!")
-			ball.velocity = ev.pre_vel + ball.get_gravity() * delta
-			ball.position = ev.pos + ball.velocity * delta
-			ball.health += 1
+				projectile.health = -2
+				projectile.death = INT32_MAX
+				assert(Usableprojectile.pop_back() == projectile, "OOOps!")
+			projectile.velocity = ev.pre_vel + projectile.get_gravity() * delta
+			projectile.position = ev.pos + projectile.velocity * delta
+			projectile.health += 1

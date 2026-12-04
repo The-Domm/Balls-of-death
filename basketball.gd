@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 				death=ball_var.ball_owner.tick
 				ball_var.ball_owner.EventHistory.append(new_bounce)
 				get_parent().remove_child(self)
-				ball_var.ball_owner.UsableBall.append(self)
+				ball_var.ball_owner.Usableprojectile.append(self)
 		else:
 			queue_free()
 	if(is_instance_valid(self)):

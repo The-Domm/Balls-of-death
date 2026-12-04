@@ -72,8 +72,8 @@ func _physics_process(delta: float) -> void:
 			delete_particles()
 			var force = calcForce()
 			var ball: BasketBall
-			if not UsableBall.is_empty() and UsableBall[0].death + time_to_rewind < tick:
-				ball = UsableBall.pop_front()
+			if not Usableprojectile.is_empty() and Usableprojectile[0].death + time_to_rewind < tick:
+				ball = Usableprojectile.pop_front()
 			else:
 				ball = basket_balls.instantiate()
 			ball.setup(ball_var)

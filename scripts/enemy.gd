@@ -3,6 +3,7 @@ class_name Enemy
 
 const SPEED = 200
 @export var health = 1
+@export var hostile = true
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var bounds := Rect2(position-Vector2(500,500),Vector2(1000,1000))
 @onready var half_size := Vector2(collision_shape_2d.shape.radius, collision_shape_2d.shape.height / 2.0)*collision_shape_2d.scale
@@ -16,9 +17,6 @@ var direction = Vector2.RIGHT.rotated(randi_range(1,4)*randf_range(PI/3, 2*PI/3)
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 var grayscale=false
 func _ready() -> void:
-	if(randf()<0.5):
-		VisualEffects.set_grayscale($AnimatedSprite2D,true)
-		grayscale=true
 	velocity=Vector2(SPEED,0).rotated(randf_range(0,2*PI))
 	
 	ball_var.ball_sprite=fireballtexture
@@ -62,7 +60,7 @@ func _physics_process(delta: float) -> void:
 	if bounced:
 		var max_angle := PI/3
 		velocity = velocity.rotated(randf_range(-max_angle, max_angle))
-	if thrown<max_thrown:
+	if thrown<max_thrown && hostile:
 		var posDif = get_parent().get_node("player").position - position
 		if (posDif).length() < 1000:
 			var ball = my_balls.instantiate()

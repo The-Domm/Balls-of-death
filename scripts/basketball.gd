@@ -19,7 +19,6 @@ var death:int = INT64_MAX>>1
 func _physics_process(delta: float) -> void:
 	
 	if(ball_var.direction==1):
-		set_collision_layer_value(4, false)
 		set_collision_mask_value(4, false)
 		velocity += get_gravity() * delta
 		var collision = move_and_collide(velocity*delta)
@@ -37,7 +36,6 @@ func _physics_process(delta: float) -> void:
 			velocity=(velocity*ball_var.bounciness).bounce(collision.get_normal())
 			health-=1*ball_var.direction
 	else:
-		#set_collision_layer_value(4, true)
 		set_collision_mask_value(4, true)
 		position-=velocity*delta
 		var collision = move_and_collide(velocity*delta,true)

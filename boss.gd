@@ -1,0 +1,73 @@
+extends BounceBack
+class_name Boss
+
+const SPEED = 400
+@export var health = 5
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var bounds := Rect2(position-Vector2(8000,1000),Vector2(16000,2000))
+@onready var half_size := Vector2(collision_shape_2d.shape.radius, collision_shape_2d.shape.height / 2.0)*collision_shape_2d.scale
+var fireballtexture: Texture2D = preload("res://assets/sprites/fireball.png")
+const my_balls:PackedScene = preload("res://basketball.tscn")
+var direction = Vector2.RIGHT.rotated(randi_range(1,4)*randf_range(PI/3, 2*PI/3)).normalized()
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+var grayscale=false
+func _ready() -> void:
+	time_to_rewind=INT32_MAX
+	velocity=Vector2(SPEED,0).rotated(randf_range(0,2*PI))
+	max_thrown=2
+	ball_var.ball_sprite=fireballtexture
+	if(health==3):
+		$AnimatedSprite2D.scale*=3
+		$CollisionShape2D.scale*=3
+
+func _physics_process(delta: float) -> void:
+	tick += 1 * ball_var.direction
+	if(health<2):
+		ball_var.direction=-1
+	perform_bounce_back(delta)
+	
+	if health==0:
+		queue_free()
+	var bounced := false
+	var collision = move_and_collide(velocity*delta*ball_var.direction)
+	if(ball_var.direction==-1 && not grayscale):
+		grayscale=true
+		VisualEffects.set_grayscale($AnimatedSprite2D,grayscale)
+	if(ball_var.direction==1 && grayscale):
+		grayscale=false
+		VisualEffects.set_grayscale($AnimatedSprite2D,grayscale)
+	if collision:
+		var obj = collision.get_collider()
+		if "health" in obj:
+			obj.health-=1
+		velocity=velocity.bounce(collision.get_normal())
+	if position.x < (bounds.position + half_size).x:
+		position.x = (bounds.position + half_size).x
+		velocity = velocity.bounce(Vector2.RIGHT)
+	elif position.x > (bounds.end - half_size).x:
+		position.x = (bounds.end - half_size).x
+		velocity = velocity.bounce(Vector2.LEFT)
+	if position.y < (bounds.position + half_size).y:
+		position.y = (bounds.position + half_size).y
+		velocity = velocity.bounce(Vector2.DOWN)
+	elif position.y > (bounds.end - half_size).y:
+		position.y = (bounds.end - half_size).y
+		velocity = velocity.bounce(Vector2.UP)
+
+
+	if thrown<max_thrown && ball_var.direction == 1:
+		var posDif = get_parent().get_node("player").position - position
+		if (posDif).length() < 4000:
+			var ball: BasketBall
+			if not Usableprojectile.is_empty():
+				ball = Usableprojectile.pop_front()
+			else:
+				ball = my_balls.instantiate()
+			ball.setup(ball_var)
+			VisualEffects.set_grayscale(ball.get_node("basketball_sprite"),grayscale)
+			get_tree().current_scene.add_child(ball)
+			thrown += 1
+			ball._throw(randf_range(0.1, 0.5), posDif.angle())
+
+func _process(delta: float) -> void:
+	$AnimatedSprite2D.play("default")

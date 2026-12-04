@@ -16,3 +16,5 @@ texture = ExtResource("2_ocfa2")
 
 [node name="basketball_collision" type="CollisionShape2D" parent="." unique_id=303880067]
 shape = SubResource("CircleShape2D_i012i")
+
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

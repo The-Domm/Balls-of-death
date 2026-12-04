@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dp61w0jrr681p" path="res://scenes/enemy.tscn" id="6_ryrav"]
 [ext_resource type="PackedScene" uid="uid://b6sgw5t8d31ph" path="res://scenes/background.tscn" id="7_eow3j"]
 
+
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_feb5d"]
 polygon = PackedVector2Array(0, 0, 66, 0, 0, 0, 0, 0)
 
@@ -80,10 +81,6 @@ position = Vector2(7872, -5936)
 [node name="enemy7" parent="." unique_id=157681732 instance=ExtResource("6_ryrav")]
 position = Vector2(10091, -813)
 
-[node name="enemy8" parent="." unique_id=1288131548 instance=ExtResource("6_ryrav")]
-position = Vector2(271, -24625)
-health = 3
-
 [node name="Background" parent="." unique_id=113815056 instance=ExtResource("7_eow3j")]
 position = Vector2(10, 17)
 
@@ -92,3 +89,7 @@ position = Vector2(10, 17)
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1363095873]
 visible = false
 color = Color(0, 0, 0, 1)
+
+[node name="BOSS" parent="." unique_id=280848552 instance=ExtResource("6_eow3j")]
+position = Vector2(1755, -24714.002)
+scale = Vector2(1.5, 1.5)

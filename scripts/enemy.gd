@@ -1,7 +1,7 @@
 extends BallBearer
 class_name Enemy
 
-const SPEED = 100
+const SPEED = 200
 @export var health = 1
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var bounds := Rect2(position-Vector2(500,500),Vector2(1000,1000))
@@ -14,8 +14,11 @@ var boundary_center: Vector2
 var direction = Vector2.RIGHT.rotated(randi_range(1,4)*randf_range(PI/3, 2*PI/3)).normalized()
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-
+var grayscale=false
 func _ready() -> void:
+	if(randf()<0.5):
+		VisualEffects.set_grayscale($AnimatedSprite2D,true)
+		grayscale=true
 	velocity=Vector2(SPEED,0).rotated(randf_range(0,2*PI))
 	
 	ball_var.ball_sprite=fireballtexture
@@ -64,9 +67,7 @@ func _physics_process(delta: float) -> void:
 		if (posDif).length() < 1000:
 			var ball = my_balls.instantiate()
 			ball.setup(ball_var)
+			VisualEffects.set_grayscale(ball.get_node("basketball_sprite"),grayscale)
 			get_tree().current_scene.add_child(ball)
 			ball._throw(randf_range(0.1, 0.5), posDif.angle())
 			thrown += 1
-
-	
-	

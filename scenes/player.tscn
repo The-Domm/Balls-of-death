@@ -183,7 +183,7 @@ fill = 1
 fill_from = Vector2(0.50858366, 0.47424892)
 
 [sub_resource type="LabelSettings" id="LabelSettings_1jxqw"]
-font_size = 58
+font_size = 80
 
 [node name="player" type="CharacterBody2D" unique_id=2138914608]
 z_index = 1
@@ -216,7 +216,7 @@ shape = SubResource("RectangleShape2D_xkjhv")
 
 [node name="Feny" type="PointLight2D" parent="." unique_id=1579433909]
 visible = false
-position = Vector2(-23.000046, -106)
+position = Vector2(-26.000008, -104.00001)
 scale = Vector2(7.765625, 7.359375)
 texture = SubResource("GradientTexture2D_i012i")
 
@@ -229,9 +229,8 @@ zoom = Vector2(0.3, 0.3)
 [node name="Label" type="Label" parent="." unique_id=977658988]
 offset_left = -1921.0
 offset_top = -1080.0
-offset_right = -1576.0
-offset_bottom = -997.0
+offset_right = -1449.0
+offset_bottom = -820.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
-text = "AAAAAAAAA"
 label_settings = SubResource("LabelSettings_1jxqw")

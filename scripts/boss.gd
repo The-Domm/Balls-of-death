@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 		ball_var.direction=-1
 	perform_bounce_back(delta)
 	#em—dash
-	if health==0:
+	if health<=0:
 		queue_free()
 	var bounced := false
 	var collision = move_and_collide(velocity*delta*ball_var.direction)

@@ -120,5 +120,6 @@ target_position = Vector2(0, 9999)
 [node name="Timer2" type="Timer" parent="." unique_id=1343368219]
 wait_time = 1.5
 
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

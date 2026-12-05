@@ -18,14 +18,14 @@ func _physics_process(delta: float) -> void:
 			excl_ins.queue_free()
 		velocity=Vector2.ZERO
 		var obj = collision.get_collider()
-		print(collision_mask)
 		if(!has_landed && obj is player):
 			obj.health-=1
 			explode()
-		has_landed=true
-	if(health<=0):
-		explode()
-		
+		set_physics_process(false)
+
+func _process(delta: float) -> void:
+		if(health<=0):
+			explode()
 
 var is_exploding: bool = false
 
@@ -68,3 +68,9 @@ func setup(spear_var:SpearVariables):
 func _on_timer_2_timeout() -> void:
 	set_physics_process(true)
 	pass # Replace with function body.
+
+
+
+func _on_tree_exited() -> void:
+	if is_instance_valid(excl_ins):
+		excl_ins.queue_free()

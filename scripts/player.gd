@@ -215,6 +215,7 @@ func bossEvent()->void:
 	pass
 	
 func restart_game()->void:
+	GameManager.points = 0
 	health = 0
 	to_restart = true
 	$Camera2D.reparent(get_tree().current_scene)

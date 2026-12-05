@@ -14,7 +14,6 @@ var player_var:player
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 var grayscale=false
 func _ready() -> void:
-	
 	player_var=get_parent().get_node("player")
 	assert(player_var is player,"Error")
 	time_to_rewind=INT32_MAX
@@ -37,6 +36,18 @@ func _physics_process(delta: float) -> void:
 	perform_bounce_back(delta)
 	#em—dash
 	if health<=0:
+		GameManager.boss = false
+		GameManager.tutorial_complete = false
+		var player = get_tree().current_scene.get_node("player")
+		var gg = TextureRect.new()
+		gg.texture = load("res://assets/sprites/END.png")
+		gg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		gg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		gg.z_index = 10
+		player.add_child(gg)
+		var camera = player.get_node("Camera2D")
+		camera.zoom = Vector2(0.6, 0.6)
+		camera.offset = Vector2(960, 540)
 		queue_free()
 	var bounced := false
 	var collision = move_and_collide(velocity*delta*ball_var.direction)

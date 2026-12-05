@@ -209,11 +209,13 @@ func bossEvent()->void:
 	$Camera2D.offset = Vector2(0, -300)
 	$bossbar.position += Vector2(0, -300)
 	$ColorRect.visible=true
+	GameManager.boss = true
 	get_parent().get_node("CanvasModulate").visible=true
 	
 	pass
 	
 func restart_game()->void:
+	GameManager.boss = false
 	GameManager.points = 0
 	health = 0
 	to_restart = true

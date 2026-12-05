@@ -2,6 +2,7 @@ extends Node
 
 
 var tutorial_complete = false
+var boss = false
 
 var points = 0
 

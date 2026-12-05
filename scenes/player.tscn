@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bxg7erdtjp3kh" path="res://assets/sprites/Boss_face.png" id="8_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://w0w5t3eugek6" path="res://assets/sprites/Boss_line.png" id="9_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://cog4okak22mxa" path="res://assets/sprites/pixel.png" id="10_3v2ag"]
+[ext_resource type="Texture2D" uid="uid://b141kuxmab5wp" path="res://assets/sprites/heart.png" id="8_smehm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
 atlas = ExtResource("2_smehm")
@@ -239,19 +240,47 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 label_settings = SubResource("LabelSettings_1jxqw")
 
-[node name="BoxContainer" type="BoxContainer" parent="." unique_id=1060988924]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -241.0
-offset_top = -200.0
-offset_bottom = 49.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=251257010]
 
-[node name="HBoxContainer" type="HBoxContainer" parent="BoxContainer" unique_id=1108998280]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1799382254]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -271.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = 63.0
+grow_horizontal = 0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=1099759183]
 layout_mode = 2
+texture = ExtResource("8_smehm")
+expand_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=265247016]
+layout_mode = 2
+texture = ExtResource("8_smehm")
+expand_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=923126852]
+layout_mode = 2
+texture = ExtResource("8_smehm")
+expand_mode = 2
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=827446100]
+layout_mode = 2
+texture = ExtResource("8_smehm")
+expand_mode = 2
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=2147236380]
+layout_mode = 2
+texture = ExtResource("8_smehm")
+expand_mode = 2
+
+[node name="Timer" type="Timer" parent="." unique_id=1875670056]
+wait_time = 1.2
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=170683948]
 visible = false

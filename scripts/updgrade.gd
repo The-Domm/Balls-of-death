@@ -38,9 +38,9 @@ func _on_upgrade_clicked(id: String) -> void:
 	print("click")
 	if(data.get_cost()>GameManager.points || data.level>=data.max_level):
 		return
-	else: 
-		data.level+=1
+	else:
 		GameManager.points -= data.get_cost()
+		data.level+=1
 		refresh_button()
 		
 func refresh_button() ->void:

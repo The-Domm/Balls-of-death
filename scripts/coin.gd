@@ -21,7 +21,9 @@ func _process(delta: float) -> void:
 		$AudioStreamPlayer2D.play()
 		visible = false
 		$Timer.start()
-		
+	
+	if (distance.length() < 300):
+		follows = true
 	if (follows):
 		global_position += distance.normalized()*delta*1500
 

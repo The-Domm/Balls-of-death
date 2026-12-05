@@ -151,7 +151,7 @@ func show_trow(angle, force, pos: Vector2):
 
 func _process(delta: float) -> void:
 	print(collision_layer)
-	$Label.text="Time to rewind: %.2f" %[time_can_be_rewound*.016667] 
+	$Label.text=" Time to rewind: %.2f \n Coins: %d" %[time_can_be_rewound*.016667, GameManager.points] 
 	if(health<1):
 		get_tree().reload_current_scene()
 	if(position.x>24500 && no_boss):

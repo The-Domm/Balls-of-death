@@ -2,7 +2,7 @@ extends BounceBack
 class_name Boss
 
 const SPEED = 400
-var spear_val:spear_class = spear_class.new()
+var spear_val:SpearVariables = SpearVariables.new(self,2,null)
 @export var health = 50
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var bounds := Rect2(position-Vector2(8000,1000),Vector2(16000,2000))
@@ -14,6 +14,7 @@ var player_var:player
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 var grayscale=false
 func _ready() -> void:
+	
 	player_var=get_parent().get_node("player")
 	assert(player_var is player,"Error")
 	time_to_rewind=INT32_MAX
@@ -23,8 +24,9 @@ func _ready() -> void:
 	if(health==3):
 		$AnimatedSprite2D.scale*=3
 		$CollisionShape2D.scale*=3
-
+var spearfall:bool =true
 func _physics_process(delta: float) -> void:
+	var posDif = get_parent().get_node("player").position - position
 	tick += 1 * ball_var.direction
 	if(health<20):
 		ball_var.direction=-1
@@ -58,22 +60,24 @@ func _physics_process(delta: float) -> void:
 		position.y = (bounds.end - half_size).y
 		velocity = velocity.bounce(Vector2.UP)
 
-	if false:
+	if spearfall && (posDif).length() < 4000:
 		var space_state = get_world_2d().direct_space_state
 		var query = PhysicsRayQueryParameters2D.create(player_var.global_position, player_var.global_position+Vector2(0,-9999))
-		query.exclude = [self]
+		query.exclude = [player_var]
 		query.collide_with_areas = true 
 		var result = space_state.intersect_ray(query)
 		if result:
 			var spr = spear.instantiate()
-			spr.position=result
+			spr.global_position=result.position+Vector2(0,800)
 			spr.setup(spear_val)
 			get_parent().add_child(spr)
-			spr.fall(result)
+			spr.fall(result.position+Vector2(0,800))
+		$Timer.start()
+		spearfall=false
+		
 
 
 	if thrown<max_thrown && ball_var.direction == 1:
-		var posDif = get_parent().get_node("player").position - position
 		if (posDif).length() < 4000:
 			var ball: BasketBall
 			if not Usableprojectile.is_empty():
@@ -88,3 +92,9 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	$AnimatedSprite2D.play("default")
+
+
+
+func _on_timer_timeout() -> void:
+	spearfall=true
+	pass # Replace with function body.

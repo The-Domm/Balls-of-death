@@ -18,10 +18,11 @@ func _physics_process(delta: float) -> void:
 			excl_ins.queue_free()
 		velocity=Vector2.ZERO
 		var obj = collision.get_collider()
-		has_landed=true
+		print(collision_mask)
 		if(!has_landed && obj is player):
 			obj.health-=1
 			explode()
+		has_landed=true
 	if(health<=0):
 		explode()
 		

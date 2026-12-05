@@ -3,8 +3,11 @@ extends CharacterBody2D
 
 var creation:int = -1
 var health:int
-var ball_var :BallValues 
+var ball_var :BallValues
+var gray:bool = false 
 func _ready() -> void:
+	gray=false
+	VisualEffects.set_grayscale($basketball_sprite,gray)
 	assert(ball_var.ball_owner != null, "Error: 'target' must be assigned before add_child()!")
 	
 
@@ -17,6 +20,12 @@ var death:int = INT64_MAX>>1
 
 
 func _physics_process(delta: float) -> void:
+	if(Input.is_action_just_pressed("rewind")):
+		gray=true
+		VisualEffects.set_grayscale($basketball_sprite,gray)
+	elif(Input.is_action_just_released("rewind")):
+		gray=false
+		VisualEffects.set_grayscale($basketball_sprite,gray)
 	if(ball_var.direction==1):
 		set_collision_mask_value(6, false)
 		velocity += get_gravity() * delta

@@ -1,8 +1,8 @@
 extends BounceBack
 class_name Boss
-
+const aaa = 265
 const SPEED = 400
-var spear_val:SpearVariables = SpearVariables.new(self,2,null)
+var spear_val:SpearVariables = SpearVariables.new(self,1,null)
 @export var health = 20
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var bounds := Rect2(position-Vector2(8000,500),Vector2(16000,1000))
@@ -27,6 +27,10 @@ func _ready() -> void:
 var spearfall:bool =true
 func _physics_process(delta: float) -> void:
 	var posDif = get_parent().get_node("player").position - position
+	if(posDif.length()<4000):
+		player_var.get_node("bossbar").show()
+	else :
+		player_var.get_node("bossbar").hide()
 	tick += 1 * ball_var.direction
 	if(health<4):
 		ball_var.direction=-1
@@ -91,6 +95,7 @@ func _physics_process(delta: float) -> void:
 			ball._throw(randf_range(0.1, 0.5), posDif.angle())
 
 func _process(delta: float) -> void:
+	player_var.get_node("bossbar/red").scale=Vector2(health*0.05*aaa,18)
 	$AnimatedSprite2D.play("default")
 
 

@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://u3ieyjsmnrrj" path="res://assets/sprites/empty_hand.png" id="5_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://c42prcbada5j6" path="res://assets/sprites/pattog_loop.png" id="6_3v2ag"]
 [ext_resource type="PackedScene" uid="uid://b0gophw0kjpyh" path="res://scenes/updgrade.tscn" id="7_jej6c"]
+[ext_resource type="Texture2D" uid="uid://bxg7erdtjp3kh" path="res://assets/sprites/Boss_face.png" id="8_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://w0w5t3eugek6" path="res://assets/sprites/Boss_line.png" id="9_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://cog4okak22mxa" path="res://assets/sprites/pixel.png" id="10_3v2ag"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
 atlas = ExtResource("2_smehm")
@@ -258,3 +261,21 @@ offset_top = -1800.0
 offset_right = 2511.0
 offset_bottom = 1626.0
 color = Color(0.011764706, 0.011764706, 0.011764706, 1)
+
+[node name="bossbar" type="Node2D" parent="." unique_id=314225046]
+visible = false
+
+[node name="face" type="Sprite2D" parent="bossbar" unique_id=423083058]
+z_index = 40
+position = Vector2(0, 868)
+texture = ExtResource("8_y4r1p")
+
+[node name="line" type="Sprite2D" parent="bossbar" unique_id=824759241]
+position = Vector2(0, 866)
+texture = ExtResource("9_d2wvv")
+
+[node name="red" type="Sprite2D" parent="bossbar" unique_id=1104357811]
+position = Vector2(-461, 839)
+scale = Vector2(265.5, 18)
+texture = ExtResource("10_3v2ag")
+centered = false

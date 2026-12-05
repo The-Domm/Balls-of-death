@@ -169,6 +169,7 @@ func _process(delta: float) -> void:
 		dimming=0
 		feny.visible=false
 		get_parent().get_node("CanvasModulate").visible=false
+		$ColorRect.visible=false
 	if not is_on_floor():
 		jatekos.play("jump")
 		if thrown>=max_thrown:
@@ -189,7 +190,7 @@ func _process(delta: float) -> void:
 func bossEvent()->void:
 	
 	
-	
+	$ColorRect.visible=true
 	get_parent().get_node("CanvasModulate").visible=true
 	
 	pass

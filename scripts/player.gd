@@ -40,7 +40,6 @@ const emptyheart: Texture2D = preload("res://assets/sprites/emptyheart.png")
 var seconds: float = 0.0
 func _ready() -> void:
 	ball_var.ball_sprite=basketball_texture
-	#bossEvent()
 	position=Vector2.ZERO
 	ProjectSettings.set_setting("physics/2d/default_gravity", gravity_f)
 	var space := get_world_2d().space
@@ -207,8 +206,8 @@ func _process(delta: float) -> void:
 			jatekos.play("run")
 			
 func bossEvent()->void:
-	
-	
+	$Camera2D.offset = Vector2(0, -300)
+	$bossbar.position += Vector2(0, -300)
 	$ColorRect.visible=true
 	get_parent().get_node("CanvasModulate").visible=true
 	

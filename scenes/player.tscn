@@ -235,3 +235,17 @@ offset_bottom = -820.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 label_settings = SubResource("LabelSettings_1jxqw")
+
+[node name="BoxContainer" type="BoxContainer" parent="." unique_id=1060988924]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -241.0
+offset_top = -200.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BoxContainer" unique_id=1108998280]
+layout_mode = 2

@@ -42,3 +42,8 @@ frame_progress = 0.55712813
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=140627915]
 position = Vector2(1, -10)
 shape = SubResource("CapsuleShape2D_whl5x")
+
+[node name="Timer" type="Timer" parent="." unique_id=574046405]
+wait_time = 2.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

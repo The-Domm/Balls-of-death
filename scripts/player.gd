@@ -150,10 +150,11 @@ func show_trow(angle, force, pos: Vector2):
 		particle_instances.append(particles)
 
 func _process(delta: float) -> void:
+	print(collision_layer)
 	$Label.text="Time to rewind: %.2f" %[time_can_be_rewound*.016667] 
 	if(health<1):
 		get_tree().reload_current_scene()
-	if(position.y<-6500 && no_boss):
+	if(position.x>24500 && no_boss):
 		no_boss=false
 		dimming=0.01
 		feny.visible=true

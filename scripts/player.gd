@@ -28,8 +28,14 @@ const basketball_texture: Texture2D = preload("res://assets/sprites/basketBall.p
 var startPos = 0
 var dimming=0
 var no_boss:bool = true
+var to_restart = false
 
 var start_time := -1
+
+@onready var szivek: HBoxContainer = $CanvasLayer/HBoxContainer
+
+const fullheart: Texture2D = preload("res://assets/sprites/heart.png")
+const emptyheart: Texture2D = preload("res://assets/sprites/emptyheart.png")
 
 var seconds: float = 0.0
 func _ready() -> void:
@@ -41,6 +47,12 @@ func _ready() -> void:
 	PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY, gravity_f)
 var direction : float
 func _physics_process(delta: float) -> void:
+	for i in szivek.get_child_count():
+		var sziv = szivek.get_child(i)
+		if 5 - i <= health:
+			sziv.texture = fullheart
+		else:
+			sziv.texture = emptyheart
 	time_to_rewind=$upgrade.upgrades["more_rewind"].get_effect()
 	if(Input.is_action_pressed("rewind") && time_can_be_rewound>0):
 		ball_var.direction=-1
@@ -94,6 +106,9 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_released("jump" ) and velocity.y < 0:
 		velocity.y*=jump_cut_multiplier
 		
+	if to_restart:
+		move_and_slide()
+		return
 	
 	if direction == -1:
 		jatekos.flip_h = true
@@ -113,7 +128,9 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	if(position.y>1000):
-		get_tree().reload_current_scene()
+		velocity.x = 0
+		restart_game()
+		return
 
 
 func calcForce():
@@ -150,10 +167,12 @@ func show_trow(angle, force, pos: Vector2):
 		particle_instances.append(particles)
 
 func _process(delta: float) -> void:
-	print(collision_layer)
+	if to_restart:
+		return
 	$Label.text="Time to rewind: %.2f" %[time_can_be_rewound*.016667] 
 	if(health<1):
-		get_tree().reload_current_scene()
+		restart_game()
+		return
 	if(position.x>24500 && no_boss):
 		no_boss=false
 		dimming=0.01
@@ -193,3 +212,15 @@ func bossEvent()->void:
 	get_parent().get_node("CanvasModulate").visible=true
 	
 	pass
+	
+func restart_game()->void:
+	health = 0
+	to_restart = true
+	$Camera2D.reparent(get_tree().current_scene)
+	get_node("Kezhitbox").queue_free()
+	get_node("Jatekoshitbox").queue_free()
+	get_node("Label").queue_free()
+	$Timer.start()
+
+func _on_timer_timeout() -> void:
+	get_tree().reload_current_scene()

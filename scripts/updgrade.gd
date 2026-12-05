@@ -8,7 +8,6 @@ var upgrades := {
 	&"more_rewind": UpgradeData.new("More Rewind",3,1,func(initial_cost:int, level:int): return initial_cost*level+1,func(level:int): return 60*pow(1.4,level)),
 }
 const UPGRADE_BUTTON=preload("res://scenes/upgrade_button.tscn")
-var points:int =99
 var buttons := {}
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,18 +24,19 @@ func _process(delta: float) -> void:
 
 func show_screen() -> void:
 	show()
-	get_tree().paused=true
+	refresh_button()
+	Engine.time_scale = 0
 
 func hide_screen()->void:
 	hide()
-	get_tree().paused=false
+	Engine.time_scale = 1
 	
 
 
 func _on_upgrade_clicked(id: String) -> void:
 	var data = upgrades[id]
 	print("click")
-	if(data.get_cost()>points || data.level>=data.max_level):
+	if(data.get_cost()>GameManager.points || data.level>=data.max_level):
 		return
 	else: 
 		data.level+=1
@@ -52,7 +52,7 @@ func refresh_button() ->void:
 			data.level,
 			data.max_level,
 			data.get_cost(),
-			points >= data.get_cost()
+			GameManager.points >= data.get_cost()
 		)
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("upgrade_screen"):

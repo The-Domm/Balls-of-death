@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bsr87ywlcfpoo" path="res://assets/sprites/halalfej.png" id="10_ej4tf"]
 [ext_resource type="PackedScene" uid="uid://uuf2el71ek31" path="res://scenes/backward_breakable_block.tscn" id="11_g2equ"]
 [ext_resource type="PackedScene" uid="uid://dp61w0jrr681p" path="res://scenes/enemy.tscn" id="12_tbcdj"]
+[ext_resource type="Texture2D" uid="uid://ddpfr0p4nluqf" path="res://assets/sprites/u.png" id="12_wr8iv"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qdldl"]
 font_size = 60
@@ -236,16 +237,28 @@ position = Vector2(734, -69)
 texture = ExtResource("9_nlqja")
 
 [node name="kill" type="Label" parent="." unique_id=856555394]
-offset_left = 11355.0
-offset_top = -120.0
-offset_right = 12356.0
-offset_bottom = -37.0
-text = "Use the basketballs to kill enemies"
+offset_left = 10862.0
+offset_top = -95.0
+offset_right = 12294.0
+offset_bottom = -12.0
+text = "Use the basketballs to kill enemies and gain coins"
 label_settings = SubResource("LabelSettings_qdldl")
 
 [node name="Halalfej" type="Sprite2D" parent="kill" unique_id=3399595]
-position = Vector2(500, -56)
+position = Vector2(698, -65)
 texture = ExtResource("10_ej4tf")
+
+[node name="shop" type="Label" parent="." unique_id=1554896686]
+offset_left = 13159.0
+offset_top = -109.0
+offset_right = 14360.0
+offset_bottom = -26.0
+text = "Purchase upgrades in the shop with coins"
+label_settings = SubResource("LabelSettings_qdldl")
+
+[node name="U" type="Sprite2D" parent="shop" unique_id=76774058]
+position = Vector2(580, -65)
+texture = ExtResource("12_wr8iv")
 
 [node name="redblocks" type="Node2D" parent="." unique_id=1973197016]
 position = Vector2(7453, -297)

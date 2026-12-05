@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta * -1
 	rotation+=velocity.x / 76 * $basketball_sprite.scale.x * ball_var.direction *delta
 
-	if (ball_var.direction==1 && (health < 0 || position.y > 400)):
+	if (ball_var.direction==1 && (health < 0 || position.y > 800)):
 		if(ball_var.ball_owner != null):
 			ball_var.ball_owner.thrown -= 1
 		if(is_instance_valid(ball_var.ball_owner) && ball_var.ball_owner is BounceBack):

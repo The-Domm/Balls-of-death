@@ -25,12 +25,13 @@ func _ready() -> void:
 		$AnimatedSprite2D.scale*=3
 		$CollisionShape2D.scale*=3
 
+const coin:PackedScene = preload("res://scenes/coin.tscn")
+
 func _physics_process(delta: float) -> void:
 	if health==0:	
-		if($AnimatedSprite2D.scale.length()>2):
-			$Sprite2D.visible=true
-			position-=Vector2(200,0)
-			return
+		var coin = coin.instantiate()
+		get_tree().current_scene.add_child(coin)
+		coin.global_position = global_position + Vector2(randi_range(-200, 200), randi_range(-200, 200))
 		queue_free()
 	var bounced := false
 	var collision = move_and_collide(velocity*delta)

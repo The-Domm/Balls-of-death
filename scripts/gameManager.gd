@@ -3,6 +3,7 @@ extends Node
 
 var tutorial_complete = false
 
+var points = 0
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("quit_tut") and !tutorial_complete:
@@ -21,6 +22,7 @@ func _process(delta: float) -> void:
 		fade.tween_property(blackshade, "modulate:a", 1.0, 0.6)
 		await fade.finished
 		
+		GameManager.points = 0
 		get_tree().change_scene_to_file("res://scenes/game.tscn")
 		
 		var fade_back = create_tween()

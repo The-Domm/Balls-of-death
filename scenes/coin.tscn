@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b7bbtavgolubl"]
+
+[ext_resource type="Script" uid="uid://cw650r0pd7rd" path="res://scripts/coin.gd" id="1_11l1o"]
+[ext_resource type="Texture2D" uid="uid://drppjr20wxrqb" path="res://assets/sprites/coin.png" id="2_d14el"]
+[ext_resource type="AudioStream" uid="uid://hn5a4d8ukocb" path="res://assets/sounds/coinpickup.mp3" id="3_1ikuy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mme40"]
+radius = 67.36468
+
+[node name="Coin" type="Area2D" unique_id=1929455592]
+scale = Vector2(0.6, 0.6)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_11l1o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1820734508]
+texture = ExtResource("2_d14el")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2092364159]
+position = Vector2(-4, -2)
+shape = SubResource("CircleShape2D_mme40")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1835051045]
+stream = ExtResource("3_1ikuy")
+volume_db = 10.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1049951879]
+wait_time = 0.44
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

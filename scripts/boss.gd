@@ -3,7 +3,7 @@ class_name Boss
 
 const SPEED = 400
 var spear_val:SpearVariables = SpearVariables.new(self,2,null)
-@export var health = 50
+@export var health = 20
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var bounds := Rect2(position-Vector2(8000,500),Vector2(16000,1000))
 @onready var half_size := Vector2(collision_shape_2d.shape.radius, collision_shape_2d.shape.height / 2.0)*collision_shape_2d.scale
@@ -28,7 +28,7 @@ var spearfall:bool =true
 func _physics_process(delta: float) -> void:
 	var posDif = get_parent().get_node("player").position - position
 	tick += 1 * ball_var.direction
-	if(health<20):
+	if(health<4):
 		ball_var.direction=-1
 	perform_bounce_back(delta)
 	#em—dash

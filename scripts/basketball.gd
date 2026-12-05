@@ -20,11 +20,11 @@ var death:int = INT64_MAX>>1
 
 
 func _physics_process(delta: float) -> void:
-	if(Input.is_action_just_pressed("rewind")):
-		gray=true
-		VisualEffects.set_grayscale($basketball_sprite,gray)
-	elif(Input.is_action_just_released("rewind")):
+	if(ball_var.direction==1 && gray):
 		gray=false
+		VisualEffects.set_grayscale($basketball_sprite,gray)
+	elif(ball_var.direction==-1 && !gray):
+		gray=true
 		VisualEffects.set_grayscale($basketball_sprite,gray)
 	if(ball_var.direction==1):
 		set_collision_mask_value(6, false)

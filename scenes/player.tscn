@@ -278,3 +278,12 @@ expand_mode = 2
 wait_time = 1.2
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=170683948]
+visible = false
+z_index = -900
+offset_left = -2330.0
+offset_top = -1800.0
+offset_right = 2511.0
+offset_bottom = 1626.0
+color = Color(0.011764706, 0.011764706, 0.011764706, 1)

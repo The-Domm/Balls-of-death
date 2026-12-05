@@ -169,7 +169,7 @@ func show_trow(angle, force, pos: Vector2):
 func _process(delta: float) -> void:
 	if to_restart:
 		return
-	$Label.text="Time to rewind: %.2f" %[time_can_be_rewound*.016667] 
+	$Label.text=" Time to rewind: %.2f \n Coins: %d" %[time_can_be_rewound*.016667, GameManager.points] 
 	if(health<1):
 		restart_game()
 		return
@@ -188,6 +188,7 @@ func _process(delta: float) -> void:
 		dimming=0
 		feny.visible=false
 		get_parent().get_node("CanvasModulate").visible=false
+		$ColorRect.visible=false
 	if not is_on_floor():
 		jatekos.play("jump")
 		if thrown>=max_thrown:
@@ -208,7 +209,7 @@ func _process(delta: float) -> void:
 func bossEvent()->void:
 	
 	
-	
+	$ColorRect.visible=true
 	get_parent().get_node("CanvasModulate").visible=true
 	
 	pass

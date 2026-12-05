@@ -40,6 +40,7 @@ func _on_upgrade_clicked(id: String) -> void:
 		return
 	else: 
 		data.level+=1
+		GameManager.points -= data.get_cost()
 		refresh_button()
 		
 func refresh_button() ->void:
